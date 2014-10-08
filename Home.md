@@ -1,6 +1,8 @@
-Welcome to the shoryuken wiki!
+Welcome to the Shoryuken wiki!
 
 
 * [[Signals]]
 * [[Testing]]
+* [[Delaying a message]]
+
 
