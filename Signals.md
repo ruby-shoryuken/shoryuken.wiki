@@ -2,7 +2,7 @@
 
 Shoryuken will respond to TTIN by printing backtraces for all threads in the process along with the current number of busy and ready processors and the actual weights of the queues.
 
-```
+```bash
 kill -TTIN [shoryuken_pid]
 ```
 
@@ -10,7 +10,7 @@ kill -TTIN [shoryuken_pid]
 
 USR1 tells Shoryuken to soft shutdown.  It will stop accepting new work and exit when all processors are done.
 
-```
+```bash
 kill -USR1 [shoryuken_pid]
 ```
 
@@ -20,6 +20,6 @@ TERM tells Shoryuken to hard shutdown within a `timeout`. Any processors that do
 
 The `timeout` can be defined through the `-t` option or in the `-C shoryuken.yml` config by setting the `timeout: N` value.
 
-```
+```bash
 kill -TERM [shoryuken_pid]
 ```
