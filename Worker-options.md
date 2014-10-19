@@ -23,7 +23,6 @@ shoryuken_options queue: ->{ "#{ENV['APPLICATION_ENV']}_my_queue" }
 
 # shoryuken_options queue: ->{ "#{Socket.gethostname}_my_queue" }
 ```
-It is useful to distinguish the queues in development, staging or production modes.
 
 ### delete
 
