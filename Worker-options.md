@@ -26,7 +26,7 @@ shoryuken_options queue: ->{ "#{ENV['APPLICATION_ENV']}_my_queue" }
 
 ### delete
 
-When `delete` is `true`, Shoryuken will delete the messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
+When `delete` is `true`, Shoryuken deletes the messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
 
 ### batch
 
