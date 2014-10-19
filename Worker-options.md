@@ -30,7 +30,7 @@ When `delete` is `true`, Shoryuken deletes the messages after their consumption,
 
 ### batch
 
-When `batch` is `true` Shoryuken sends the messages in batches to the workers instead of individually. 
+When `batch` is `true` Shoryuken sends the messages in batches to the workers instead of individually. Default `false`.
 
 One of the advantages of `batch` is when you use APIs that accept batch, for example [Keen IO](http://keen.io).
 
