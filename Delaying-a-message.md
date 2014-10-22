@@ -10,7 +10,7 @@ You can delay a message up to 15 minutes using the AWS SDK `send_message` method
 #   If you don't specify a value, the default value for the
 #   queue applies.  Should be from 0 to 900 (15 mins).
 
-Shoryuken::Client.queues('my_queue').
-  send_message('my message',
-               delay_seconds: 15.minutes)
+HelloWorker.perform_async('Pablo', delay_seconds: 60)
+# or
+Shoryuken::Client.queues('hello').send_message('Pablo', delay_seconds: 60)
 ```
