@@ -33,6 +33,8 @@ end
 
 When `delete` is `true`, Shoryuken deletes the messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
 
+As `delete` is `false` by default, remember to set it to `true` or call `sqs_msg.delete` before ending the `perform` method, otherwise the messages will get back to the queue, becoming available to be consumed again.
+
 ### batch
 
 When `batch` is `true` Shoryuken sends the messages in batches to the workers instead of individually. Default `false`.
