@@ -1,27 +1,32 @@
 ## shoryuken_options(...)
 
+### queue
+
+The `queue` option associates a queue with a worker, each queue can have only one associated worker. If you define two or more workers for the same queue, the latest loaded worker will be used as the queue worker. Default 'default'.
+
 ```ruby
 class MyWorker
   include Shoryuken::Worker
-
-  shoryuken_options queue: 'my_queue', delete: true, batch: false
-
-  def perform(sqs_msg)
-    # ...
-  end
+  
+  shoryuken_options queue: 'my_queue'
+  
+  def perform(sqs_msg, body); end
 end
 ```
 
-### queue
-
-The `queue` attribute associates a queue with a worker, each queue can have only one associated worker. If you define two or more workers for the same queue, the latest loaded worker will be used as the queue worker. 
 
 You can also pass a block to define the queue:
 
 ```ruby
-shoryuken_options queue: ->{ "#{ENV['APPLICATION_ENV']}_my_queue" }
+class MyWorker
+  include Shoryuken::Worker
+  
+  shoryuken_options queue: ->{ "#{ENV['APPLICATION_ENV']}_my_queue" }
 
-# shoryuken_options queue: ->{ "#{Socket.gethostname}_my_queue" }
+  # shoryuken_options queue: ->{ "#{Socket.gethostname}_my_queue" }
+    
+  def perform(sqs_msg, body); end
+end
 ```
 
 ### delete
@@ -40,11 +45,9 @@ The `BatchableKeenIOWorker` example below is much more efficient than the `KeenI
 class KeenIOWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'keen_io', delete: true, batch: false
+  shoryuken_options queue: 'keen_io', delete: true, batch: false, body_parser: :json
 
-  def perform(sqs_msg)
-    event = JSON.parse(sqs_msg.body)
-    
+  def perform(sqs_msg, event)    
     Keen.publish 'stats', event
   end
 end
@@ -52,12 +55,31 @@ end
 class BatchableKeenIOWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'keen_io', delete: true, batch: true
+  shoryuken_options queue: 'keen_io', delete: true, batch: true, body_parser: :json
 
-  def perform(sqs_msg)
-    events = sqs_msgs.map { |sqs_msg| JSON.parse(sqs_msg.body) }
-
+  def perform(sqs_msgs, events)
     Keen.publish_batch 'stats' => events
+  end
+end
+```
+
+### body_parser
+
+The `body_parser` allows to parse the body before calling the `perform` method. It accepts symbols: `:json` or `:text` or a block returning the body or a class that responds to `.parse(sqs_msg.body)`. Default `:text`.
+
+```ruby
+class MyWorker
+  include Shoryuken::Worker
+
+  shoryuken_options queue: 'default', body_parser: :json
+  # shoryuken_options queue: 'default', body_parser: ->(sqs_msg){ REXML::Document.new(sqs_msg.body) }
+  # shoryuken_options queue: 'default', body_parser: JSON
+
+
+  def perform(sqs_msg, hash)
+		puts hash['name']
+
+    sqs_msg.delete
   end
 end
 ```
