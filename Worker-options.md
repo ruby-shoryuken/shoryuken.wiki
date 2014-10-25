@@ -65,7 +65,7 @@ end
 
 ### body_parser
 
-The `body_parser` allows to parse the body before calling the `perform` method. It accepts symbols: `:json` or `:text` or a block returning the body or a class that responds to `.parse(sqs_msg.body)`. Default `:text`.
+The `body_parser` allows to parse the body before calling the `perform` method. It accepts symbols: `:json` or `:text` or a block returning the body or a class that responds to `.parse`. Default `:text`.
 
 ```ruby
 class MyWorker
