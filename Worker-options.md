@@ -39,13 +39,13 @@ When `batch` is `true` Shoryuken sends the messages in batches to the workers in
 
 One of the advantages of `batch` is when you use APIs that accept batch, for example [Keen IO](http://keen.io).
 
-The `BatchableKeenIOWorker` example below is much more efficient than the `KeenIOWorker`.
+The `BatchableKeenIOWorker` example below is much more efficient than the `KeenIOWorker`, but this better efficiency isn't a general rule, it depends on the use case.
 
 ```ruby
 class KeenIOWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'keen_io', delete: true, batch: false, body_parser: :json
+  shoryuken_options queue: 'keen_io', delete: true, body_parser: :json
 
   def perform(sqs_msg, event)    
     Keen.publish 'stats', event
