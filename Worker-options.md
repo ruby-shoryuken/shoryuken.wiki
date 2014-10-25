@@ -77,7 +77,7 @@ class MyWorker
 
 
   def perform(sqs_msg, hash)
-		puts hash['name']
+    puts hash['name']
 
     sqs_msg.delete
   end
