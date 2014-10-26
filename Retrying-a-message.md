@@ -13,3 +13,5 @@ end
 ```
 
 The example above you make the message available again in case the `do_something` raises an exception. Be careful with the [delete](https://github.com/phstc/shoryuken/wiki/Worker-options#delete) option, if it's sent to `true` it will auto delete the message in case of the worker doesn't raise an exception.
+
+Check the [Dead Letter Queue documentation](https://github.com/phstc/shoryuken/wiki/Creating-a-queue#dead-letter-queue) to prevent the message being processed _forever_.
