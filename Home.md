@@ -3,7 +3,8 @@ Welcome to the Shoryuken wiki!
 
 * [[Signals]]
 * [[Testing]]
-* [[Delaying a message]]
 * [[Worker options]]
 * [[Middleware]]
-
+* [[Delaying a message]]
+* [[Creating a message]]
+* [[Retrying a message]]
