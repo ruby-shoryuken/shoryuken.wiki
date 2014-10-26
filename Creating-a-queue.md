@@ -5,6 +5,7 @@ sqs = AWS::SQS.new
 
 sqs.queues.create('my_queue')
 ```
+[QueueCollection#create documentation](http://docs.aws.amazon.com/AWSRubySDK/latest/AWS/SQS/QueueCollection.html#create-instance_method).
 
 ### Dead letter queue
 
@@ -24,4 +25,4 @@ sqs.queues.create("my_queue", options)
 
 In the example above if a message on "my_queue" returns to the queue more than 7 times, the message will be automatically moved to "my_queue_failures".
 
-[QueueCollection#create documentation](http://docs.aws.amazon.com/AWSRubySDK/latest/AWS/SQS/QueueCollection.html#create-instance_method).
+Check the [Retrying a message](https://github.com/phstc/shoryuken/wiki/Retrying-a-message) documentation, it can be a good companion for a dead letter queue.
