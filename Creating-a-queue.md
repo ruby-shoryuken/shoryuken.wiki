@@ -1,5 +1,3 @@
-## Bootstrap
-
 Shoryuken doesn't provide any convenient method to create queues, so to create a queue you should use the [aws-sdk-ruby](https://github.com/aws/aws-sdk-ruby) as follows:
 
 ```ruby
