@@ -5,4 +5,5 @@ Welcome to the Shoryuken wiki!
 * [[Testing]]
 * [[Delaying a message]]
 * [[Worker options]]
+* [[Middleware]]
 
