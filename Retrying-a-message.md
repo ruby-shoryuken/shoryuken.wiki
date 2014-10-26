@@ -24,9 +24,7 @@ class MyWorker
 
   def perform(sqs_msg, body)
     # do something
-    unless should_retry?(sqs_msg, body)
-      sqs_msg.delete
-    end
+    sqs_msg.delete unless should_retry?(sqs_msg, body)
   end
 end
 ```
