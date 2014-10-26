@@ -6,5 +6,5 @@ Welcome to the Shoryuken wiki!
 * [[Worker options]]
 * [[Middleware]]
 * [[Delaying a message]]
-* [[Creating a message]]
+* [[Creating a queue]]
 * [[Retrying a message]]
