@@ -3,6 +3,7 @@ Welcome to the Shoryuken wiki!
 
 * [[Signals]]
 * [[Testing]]
+* [[Shoryuken options]]
 * [[Worker options]]
 * [[Middleware]]
 * [[Delaying a message]]
