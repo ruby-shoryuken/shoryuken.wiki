@@ -4,7 +4,7 @@ Good news - you don't need to do anything to retry a message, SQS will handle th
 class MyWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'default', delete: true
+  shoryuken_options queue: 'default', auto_delete: true
 
   def perform(sqs_msg, body)
     do_something(sqs_msg, body) # raises an exception
@@ -12,7 +12,7 @@ class MyWorker
 end
 ```
 
-The example above you make the message available again in case the `do_something` raises an exception. Be careful with the [delete](https://github.com/phstc/shoryuken/wiki/Worker-options#delete) option, if it's sent to `true` it will auto delete the message in case of the worker doesn't raise an exception.
+The example above you make the message available again in case the `do_something` raises an exception. Be careful with the [auto_delete](https://github.com/phstc/shoryuken/wiki/Worker-options#delete) option, if it's set to `true`, Shoryuken will auto delete the message in case of the worker doesn't raise an exception.
 
 If you want to retry without raising exceptions, you could use something like that:
 
@@ -20,7 +20,7 @@ If you want to retry without raising exceptions, you could use something like th
 class MyWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'default', delete: false
+  shoryuken_options queue: 'default', auto_delete: false
 
   def perform(sqs_msg, body)
     # do something
