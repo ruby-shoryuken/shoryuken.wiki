@@ -12,7 +12,7 @@ class MyWorker
 end
 ```
 
-The example above you make the message available again in case the `do_something` raises an exception. Be careful with the [auto_delete](https://github.com/phstc/shoryuken/wiki/Worker-options#delete) option, if it's set to `true`, Shoryuken will auto delete the message in case of the worker doesn't raise an exception.
+The example above you make the message available again in case the `do_something` raises an exception. Be careful with the [auto_delete](https://github.com/phstc/shoryuken/wiki/Worker-options#auto_delete) option, if it's set to `true`, Shoryuken will auto delete the message in case of the worker doesn't raise an exception.
 
 If you want to retry without raising exceptions, you could use something like that:
 
