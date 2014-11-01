@@ -47,7 +47,7 @@ The `BatchableKeenIOWorker` example below is more efficient than the `KeenIOWork
 class KeenIOWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'keen_io', delete: true, body_parser: :json
+  shoryuken_options queue: 'keen_io', auto_delete: true, body_parser: :json
 
   def perform(sqs_msg, event)    
     Keen.publish 'stats', event
@@ -57,7 +57,7 @@ end
 class BatchableKeenIOWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'keen_io', delete: true, batch: true, body_parser: :json
+  shoryuken_options queue: 'keen_io', auto_delete: true, batch: true, body_parser: :json
 
   def perform(sqs_msgs, events)
     Keen.publish_batch 'stats' => events
