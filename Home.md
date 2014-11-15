@@ -9,3 +9,4 @@ Welcome to the Shoryuken wiki!
 * [[Delaying a message]]
 * [[Creating a queue]]
 * [[Retrying a message]]
+* [[Sending a message]]
