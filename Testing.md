@@ -9,11 +9,20 @@ describe MyWorker do
                   body: 'test',
                   delete: nil }
 
+  let(:body) { 'test' }
+
   describe '#perform' do
+
+    subject { MyWorker.new }
+
+    it 'prints the body message' do
+      expect { subject.perform(sqs_msg, body) }.to output('test').to_stdout
+    end
+
     it 'deletes the message' do
       expect(sqs_msg).to receive(:delete)
 
-      subject.perform(sqs_msg)
+      subject.perform(sqs_msg, body)
     end
 
     it 'pushes a new message' do
@@ -25,7 +34,7 @@ describe MyWorker do
       expect(sqs_queue).to receive(:send_message).
         with('new test')
 
-      subject.perform(sqs_msg)
+      subject.perform(sqs_msg, body)
     end
   end
 end
