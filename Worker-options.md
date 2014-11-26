@@ -2,7 +2,7 @@
 
 ### queue
 
-The `queue` option associates a queue with a worker, each queue can have only one associated worker. If you define two or more workers for the same queue, the latest loaded worker will be used as the queue worker. Default 'default'.
+The `queue` option associates a queue with a worker.
 
 ```ruby
 class MyWorker
@@ -28,6 +28,8 @@ class MyWorker
   def perform(sqs_msg, body); end
 end
 ```
+
+If you define multiple workers for the same queue and send messages without using `perform_async` Shoryuken will use the latest loaded worker to consume the message, check: [Multiple workers for the same queue](https://github.com/phstc/shoryuken/wiki/Sending-a-message#multiple-workers-for-the-same-queue) for more details.
 
 ### auto_delete
 
