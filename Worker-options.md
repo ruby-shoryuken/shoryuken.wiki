@@ -87,3 +87,12 @@ class MyWorker
   end
 end
 ```
+
+### auto_visibility_timeout
+
+Although I strongly recommend to set the [visibility timeout](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) to a super pessimistic value, sometimes we can't control it. So, for these cases, you can enable the `auto_visibility_timeout` by setting its value to `true`. Default `false`
+
+When it's enabled, 5 seconds before the default visibility timeout expires, Shoryuken will reset it to its original value again. 
+
+> Be generous while configuring the default visibility_timeout for a queue. If your worker in the worst case takes 2 minutes to consume a message, set the visibility_timeout to at least 4 minutes. It doesn't hurt and it will be better than having the same message being consumed more than the expected.
+> http://www.pablocantero.com/blog/2014/11/29/sqs-to-the-rescue/
