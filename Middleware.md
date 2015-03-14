@@ -44,7 +44,7 @@ class MyWorker
 end
 ```
 
-## Rejecting the message consumption 
+## Rejecting messages with middlewares
 
 You can omit the `yield` call in case you want to reject a message consumption.
 
@@ -63,9 +63,9 @@ class RejectInvalidMessagesMiddleware
 end
 ```
 
-## Batchable workers
+## Be careful with batchable workers
 
-Be careful with [batchable workers](https://github.com/phstc/shoryuken/wiki/Worker-options#batch), because when they are used the `sqs_msg` and `body` arguments are arrays.
+When [batchable workers](https://github.com/phstc/shoryuken/wiki/Worker-options#batch) are used the `sqs_msg` and `body` arguments are arrays.
 
 ```ruby
 class DoSomethingMiddleware
@@ -76,7 +76,7 @@ class DoSomethingMiddleware
     #   return
     # end
 
-    # if you want to process batchable and not batchabled in the same way
+    # if you want to process batchable and not batchable in the same way
     Array(sqs_msg).each_with_index do |current_sqs_msg, index|
       current_body = body[index]
 
