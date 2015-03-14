@@ -10,7 +10,7 @@ class MyMiddleware
 end
 ```
 
-### Enabling a middleware
+### Enabling global middlewares
 
 ```ruby
 Shoryuken.configure_server do |config|
@@ -20,6 +20,26 @@ Shoryuken.configure_server do |config|
     # chain.add MyMiddleware, foo: 1, bar: 2
     # chain.insert_before MyMiddleware, MyMiddlewareNew
     # chain.insert_after MyMiddleware, MyMiddlewareNew
+  end
+end
+```
+
+### Enabling per worker middlewares
+
+```ruby
+class MyWorker
+  include Shoryuken::Worker
+
+  def perform(sqs_mg, body)
+    # ...
+  end
+
+  server_middleware do |chain|
+    # This will join all "global" middlewares with `MyWorkerSpecificMiddleware`
+    # if you want to run only `MyWorkerSpecificMiddleware` for this worker
+    # you can `chain.clear`
+    # or to remove specific middlewares for this worker you can `chain.remove OtherMiddleware`
+    chain.add MyWorkerSpecificMiddleware
   end
 end
 ```
