@@ -67,6 +67,8 @@ class BatchableKeenIOWorker
 end
 ```
 
+[Be careful with batchable workers](https://github.com/phstc/shoryuken/wiki/Middleware#be-careful-with-batchable-workers) if you are using non default middleware, because the `sqs_msg` and `body` will be an array.
+
 ### body_parser
 
 The `body_parser` allows to parse the body before calling the `perform` method. It accepts symbols: `:json` or `:text` or a block returning the body or a class that responds to `.parse`. Default `:text`.
