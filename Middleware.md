@@ -10,7 +10,7 @@ class MyMiddleware
 end
 ```
 
-### Registering global middlewares
+### Registering global middleware
 
 ```ruby
 Shoryuken.configure_server do |config|
@@ -24,7 +24,7 @@ Shoryuken.configure_server do |config|
 end
 ```
 
-### Registering per worker middlewares
+### Registering per worker middleware
 
 ```ruby
 class MyWorker
@@ -35,16 +35,16 @@ class MyWorker
   end
 
   server_middleware do |chain|
-    # This will join all "global" middlewares with `MyWorkerSpecificMiddleware`
+    # This will join all "global" middleware with `MyWorkerSpecificMiddleware`
     # if you want to run only `MyWorkerSpecificMiddleware` for this worker
     # you can `chain.clear`
-    # or to remove specific middlewares for this worker you can `chain.remove OtherMiddleware`
+    # or to remove specific middleware for this worker you can `chain.remove OtherMiddleware`
     chain.add MyWorkerSpecificMiddleware
   end
 end
 ```
 
-## Rejecting messages with middlewares
+## Rejecting messages with middleware
 
 You can omit the `yield` call in case you want to reject a message consumption.
 
