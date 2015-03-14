@@ -9,3 +9,4 @@ Welcome to the Shoryuken wiki!
 * [[Creating a queue]]
 * [[Retrying a message]]
 * [[Sending a message]]
+* [[From Sidekiq to Shoryuken]]
