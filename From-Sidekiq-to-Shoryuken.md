@@ -1,4 +1,4 @@
-Although Shoryuken doesn't support the same Sidekiq message format, the migration still pretty straightforward. 
+Although Shoryuken doesn't support the same Sidekiq message format, the migration should be straightforward. 
 
 Shoryuken doesn't support Sidekiq message format intentionally because:
 
