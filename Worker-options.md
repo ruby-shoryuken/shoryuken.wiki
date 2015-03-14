@@ -39,7 +39,7 @@ As `auto_delete` is `false` by default, remember to set it to `true` or call `sq
 
 ### batch
 
-When `batch` is `true` the args sent to the worker will be array (batch). Default `false`.
+When `batch` is `true`, Shoryuken sends the messages in batches to the worker instead of individually. Default `false`.
 
 One of the advantages of `batch` is when you use APIs that accept batch, for example [Keen IO](http://keen.io).
 
