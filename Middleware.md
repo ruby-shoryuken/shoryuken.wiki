@@ -10,7 +10,7 @@ class MyMiddleware
 end
 ```
 
-### Enabling global middlewares
+### Registering global middlewares
 
 ```ruby
 Shoryuken.configure_server do |config|
@@ -24,7 +24,7 @@ Shoryuken.configure_server do |config|
 end
 ```
 
-### Enabling per worker middlewares
+### Registering per worker middlewares
 
 ```ruby
 class MyWorker
