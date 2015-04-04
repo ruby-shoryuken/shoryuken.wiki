@@ -1,6 +1,6 @@
 ## Custom servers/containers
 
-I recommend to run a Shoryuken process CPU "core".
+I recommend to run a Shoryuken process per CPU "core".
 
 ## Heroku
 
