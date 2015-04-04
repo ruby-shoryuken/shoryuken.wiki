@@ -6,7 +6,7 @@ Add `worker` in your [Procfile](https://devcenter.heroku.com/articles/procfile):
 worker: bundle exec shoryuken ...
 ```
 
-Then
+Then:
 
 ```sh
 heroku ps:scale worker=1
