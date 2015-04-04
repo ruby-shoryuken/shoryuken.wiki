@@ -10,3 +10,5 @@ Welcome to the Shoryuken wiki!
 * [[Retrying a message]]
 * [[Sending a message]]
 * [[From Sidekiq to Shoryuken]]
+* [[Deployment]]
+
