@@ -1,3 +1,7 @@
+## Custom servers/containers
+
+I recommend to run a Shoryuken process CPU "core".
+
 ## Heroku
 
 Add `worker` in your [Procfile](https://devcenter.heroku.com/articles/procfile):
