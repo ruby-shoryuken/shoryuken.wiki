@@ -56,13 +56,13 @@ end
   - [myqueue, 2]
 ```
 
-If you are not using [IAM roles for EC2](http://docs.aws.amazon.com/AWSSdkDocsRuby/latest/DeveloperGuide/ruby-dg-roles.html), you will need the ENV variables: 
+If you are not using [IAM roles for EC2](http://docs.aws.amazon.com/AWSSdkDocsRuby/latest/DeveloperGuide/ruby-dg-roles.html), you will need the ENV variables below exported. 
 
 * `AWS_ACCESS_KEY_ID`
 * `AWS_SECRET_ACCESS_KEY`
 * `AWS_DEFAULT_REGION` 
 
-exported or the `aws` defined in shoryuken.yml.
+or the `aws` defined in shoryuken.yml.
 
 
 ```yaml
