@@ -2,7 +2,7 @@ Although Shoryuken doesn't support the Sidekiq message format, the migration is 
 
 Shoryuken doesn't support Sidekiq message format intentionally because:
 
-* You can't basically move from Sidekiq to Shoryuken (as you could do from Resque to Sidekiq) and continue consuming the old messages, because Shoryuken doesn't read messages from Redis, it "reads" from SQS. To migrate from Sidekiq to Shoryuken you will need to keep Sidekiq running until it consumes all pending jobs. The migration plan would be: start using Shoryuken, stop sending jobs to Sidekiq, but keep Sidekiq running until it has old jobs to consume.
+* You can't basically move from Sidekiq to Shoryuken (as you could do from Resque to Sidekiq) and continue consuming old messages, because Shoryuken doesn't read messages from Redis, it "reads" from SQS. To migrate from Sidekiq to Shoryuken you will need to keep Sidekiq running until it consumes all pending jobs. The migration plan would be: start using Shoryuken, stop sending jobs to Sidekiq, but keep Sidekiq running until it has old jobs to consume.
 
 * Shoryuken tries to be transparent to SQS as possible, so the message format is the same supported by SQS: `string`. Anything you can dump as a string (JSON, XML, strings, numbers etc) you can use with Shoryuken. The motivation on that, is because if you are using SQS clients implemented in other programming languages or using the [aws-sdk](https://github.com/aws/aws-sdk-ruby) directly, Shoryuken will still be able to consume their messages. You can use a [body_parser](https://github.com/phstc/shoryuken/wiki/Worker-options#body_parser) to parse any format you want. The migration or usage in parallel of other SQS clients is transparent for Shoryuken, everything will work just fine.
 
