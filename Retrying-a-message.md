@@ -29,6 +29,8 @@ class MyWorker
 end
 ```
 
-
-
 Check the [Dead Letter Queue documentation](https://github.com/phstc/shoryuken/wiki/Creating-a-queue#dead-letter-queue) to prevent the message being processed _forever_.
+
+## Exponential backoff 
+
+Shoryuken also supports exponential backoff, have a look at [retry_intervals](https://github.com/phstc/shoryuken/wiki/Worker-options#retry_intervals) for more details.
