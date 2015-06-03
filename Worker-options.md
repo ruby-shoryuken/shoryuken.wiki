@@ -98,3 +98,19 @@ When it's enabled, 5 seconds before the default visibility timeout expires, Shor
 
 > Be generous while configuring the default visibility_timeout for a queue. If your worker in the worst case takes 2 minutes to consume a message, set the visibility_timeout to at least 4 minutes. It doesn't hurt and it will be better than having the same message being consumed more than the expected.
 > http://www.pablocantero.com/blog/2014/11/29/sqs-to-the-rescue/
+
+### retry_intervals
+
+If a job raises an exception while consuming a message, [by default the message will be available to be consumed again after its expiration (visibility) timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html).
+
+But if you want to increase or decrease the next time a failing message will be available to be consumed again, you can use `retry_intervals` to implement an [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff).
+
+```ruby
+class MyWorker
+  include Shoryuken::Worker
+
+  shoryuken_options queue: 'default', retry_intervals: [360, 1200, 3600] # 5.minutes, 20.minutes and 1.hour
+
+  def perform(sqs_msg, body); end
+end
+```
