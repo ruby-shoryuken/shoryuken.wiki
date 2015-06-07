@@ -11,4 +11,6 @@ Welcome to the Shoryuken wiki!
 * [[Sending a message]]
 * [[From Sidekiq to Shoryuken]]
 * [[Deployment]]
+* [[SNS Topics]]
+
 
