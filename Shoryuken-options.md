@@ -17,7 +17,7 @@ Usually having a delay is more cost efficient, but if you want to consume messag
 
 ## queues
 
-A single Shoryuken process can handle multiple queues. You can define your queues and their respective priorities as follows:
+A single Shoryuken process can consume messages from multiple queues. You can define your queues and their respective priorities as follows:
 
 ```yaml
 queues:
@@ -25,4 +25,6 @@ queues:
   - [queue2, 2]
 ```
 
-The priority above causes Shoryuken to process `queue2` two times more than `queue1`.
+The priority above causes Shoryuken to process `queue2` twice more than `queue1`.
+
+Have a look at [Worker Options/queue](https://github.com/phstc/shoryuken/wiki/Worker-options#queue) to associate a worker with a queue.
