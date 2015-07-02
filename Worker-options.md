@@ -29,8 +29,6 @@ class MyWorker
 end
 ```
 
-If you define multiple workers for the same queue and send messages without using `perform_async` Shoryuken will use the latest loaded worker to consume the message, check: [Multiple workers for the same queue](https://github.com/phstc/shoryuken/wiki/Sending-a-message#multiple-workers-for-the-same-queue) for more details.
-
 ### auto_delete
 
 When `auto_delete` is `true`, Shoryuken deletes the messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
