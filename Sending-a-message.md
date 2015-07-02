@@ -12,7 +12,7 @@ it also accepts a Hash as a parameter, which is automatically converted into JSO
 MyWorker.perform_async(field: 'test', other_field: 'other')
 ```
 
-Or using the queue object, which wraps[Aws::SQS::Client](https://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html):
+Or using the queue object directly , which wraps [Aws::SQS::Client](https://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html):
 
 ```ruby
 # To send a single message
