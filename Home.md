@@ -12,5 +12,6 @@ Welcome to the Shoryuken wiki!
 * [[From Sidekiq to Shoryuken]]
 * [[Deployment]]
 * [[SNS Topics]]
+* [[Rails Integration Active Job]]
 
 
