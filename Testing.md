@@ -11,7 +11,6 @@ describe MyWorker do
   let(:body) { 'test' }
 
   describe '#perform' do
-
     subject { MyWorker.new }
 
     it 'prints the body message' do
