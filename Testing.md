@@ -3,7 +3,7 @@
 ```ruby
 require 'spec_helper'
 
-describe MyWorker do
+RSpec.describe MyWorker do
   let(:sqs_msg) { double id: 'fc754df7-9cc2-4c41-96ca-5996a44b771e',
                   body: 'test',
                   delete: nil }
