@@ -112,3 +112,9 @@ class MyWorker
   def perform(sqs_msg, body); end
 end
 ```
+
+Keep in mind that AWS SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can extended to a maximum of 12 hours.
+
+> https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html
+> 
+> You can continue to call ChangeMessageVisibility to extend the visibility timeout to a maximum of 12 hours. If you try to extend beyond 12 hours, the request will be rejected.
