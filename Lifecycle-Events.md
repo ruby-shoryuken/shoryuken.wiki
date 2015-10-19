@@ -1,1 +1,17 @@
-Test
+Shoryuken fires process lifecycle events when starting up and shutting down:
+
+```
+Shoryuken.configure_server do |config|
+  config.on(:startup) do
+    make_some_singleton
+  end
+  config.on(:quiet) do
+    keep_on_keeping_on
+  end
+  config.on(:shutdown) do
+    stop_the_world
+  end
+end
+```
+
+This can be particularly useful for running additional Celluloid actors along with the Shoryuken processor.
