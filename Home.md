@@ -13,5 +13,5 @@ Welcome to the Shoryuken wiki!
 * [[Deployment]]
 * [[SNS Topics]]
 * [[Rails Integration Active Job]]
-
+* [[Lifecycle Events]]
 
