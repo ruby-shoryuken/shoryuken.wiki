@@ -12,6 +12,13 @@ it also accepts a Hash as a parameter, which is automatically converted into JSO
 MyWorker.perform_async(field: 'test', other_field: 'other')
 ```
 
+it's also possible to override where the job is queued to with an options hash:
+
+```ruby
+MyWorker.perform_async('Pablo')                     # will queue to the default queue
+MyWorker.perform_async('Pablo', queue: 'important') # will queue to the 'important' queue
+```
+
 Or using the queue object directly , which wraps [Aws::SQS::Client](https://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html):
 
 ```ruby
