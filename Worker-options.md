@@ -35,6 +35,8 @@ When `auto_delete` is `true`, Shoryuken deletes the messages after their consump
 
 As `auto_delete` is `false` by default, remember to set it to `true` or call `sqs_msg.delete` before ending the `perform` method, otherwise the messages will get back to the queue, becoming available to be consumed again.
 
+_Note: `auto_delete` is `true` by default when using Active Job._
+
 ### batch
 
 When `batch` is `true`, Shoryuken sends the messages in batches to the worker instead of individually. Default `false`.
