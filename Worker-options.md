@@ -29,6 +29,20 @@ class MyWorker
 end
 ```
 
+Or an array to associate multiple queues to a single worker:
+
+```ruby
+class MyWorker
+  include Shoryuken::Worker
+  
+  shoryuken_options queue: %w[queue1 queue2 queue3]
+
+  # shoryuken_options queue: ->{ load_queue_names # a method that returns an array }
+    
+  def perform(sqs_msg, body); end
+end
+```
+
 ### auto_delete
 
 When `auto_delete` is `true`, Shoryuken deletes the messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
