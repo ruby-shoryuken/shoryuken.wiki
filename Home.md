@@ -14,4 +14,4 @@ Welcome to the Shoryuken wiki!
 * [[SNS Topics]]
 * [[Rails Integration Active Job]]
 * [[Lifecycle Events]]
-
+* [OpsWorks Recipe](https://github.com/carpet/opsworks-shoryuken)
