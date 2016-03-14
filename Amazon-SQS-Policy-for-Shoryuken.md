@@ -1,4 +1,4 @@
-## Sample Amazon SQS Policy for Shoryuken
+## Sample Policy
 
 ```xml
 {
