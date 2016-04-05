@@ -1,26 +1,27 @@
 Shoryuken doesn't provide any convenient method to create queues, so to create a queue you should use the [aws-sdk-ruby](https://github.com/aws/aws-sdk-ruby) as follows:
 
 ```ruby
-sqs = AWS::SQS.new
+sqs = Aws::SQS::Client.new
 
-sqs.queues.create('my_queue')
+sqs.create_queue({queue_name: 'my_queue'})
 ```
-[QueueCollection#create documentation](http://docs.aws.amazon.com/AWSRubySDK/latest/AWS/SQS/QueueCollection.html#create-instance_method).
+
+Useful documentation: [Client#initialize](http://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#initialize-instance_method), [Client#create_queue](http://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#create_queue-instance_method)
 
 ### Dead letter queue
 
 [SQS Dead Letter Queue](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/SQSDeadLetterQueue.html) is a special queue to move messages that were retried more than a maximum defined number of attempts `maxReceiveCount`:
 
 ```ruby
-sqs = AWS::SQS.new
+sqs = Aws::SQS::Client.new
 
-dl_name = "my_queue_failures"
-dl = sqs.queues.create(dl_name)
+dl = sqs.create_queue({queue_name: 'my_queue_failures'})
+dl_arn = sqs.get_queue_attributes(queue_url: dl.queue_url, attribute_names: %w(QueueArn)).attributes['QueueArn']
 
-options = {}
-options[:redrive_policy] = %Q{{"maxReceiveCount":"7", "deadLetterTargetArn":"#{dl.arn}"}"}
+attributes = {}
+attributes['RedrivePolicy'] = %Q({"maxReceiveCount":"7", "deadLetterTargetArn":"#{dl_arn}"})
 
-sqs.queues.create("my_queue", options)
+sqs.create_queue(queue_name: 'my_queue', attributes: attributes)
 ```
 
 In the example above if a message on "my_queue" returns to the queue more than 7 times, the message will be automatically moved to "my_queue_failures".
