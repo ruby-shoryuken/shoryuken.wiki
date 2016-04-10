@@ -1,4 +1,4 @@
-Below is a minimum IAM Policy required for shoryuken to function.
+Below is a minimum IAM Policy required for Shoryuken to function.
 
 ``` json
 {
