@@ -11,9 +11,9 @@ Shoryuken.configure_server do |config|
   #       the logger when the app is running as usual.
   Rails.logger = Shoryuken::Logging.logger
 
-  config.server_middleware do |chain|
-    chain.add Shoryuken::MyMiddleware
-  end
+  # config.server_middleware do |chain|
+  #  chain.add Shoryuken::MyMiddleware
+  # end
 end
 ```
 
