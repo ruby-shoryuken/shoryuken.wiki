@@ -3,7 +3,7 @@ Shoryuken doesn't provide any convenient method to create queues, so to create a
 ```ruby
 sqs = Aws::SQS::Client.new
 
-sqs.create_queue({queue_name: 'my_queue'})
+sqs.create_queue({ queue_name: 'my_queue' })
 ```
 
 Useful documentation: [Client#initialize](http://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#initialize-instance_method), [Client#create_queue](http://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#create_queue-instance_method)
