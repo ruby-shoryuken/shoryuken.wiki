@@ -25,6 +25,9 @@ Or using the queue object directly , which wraps [Aws::SQS::Client](https://docs
 # To send a single message
 Shoryuken::Client.queues('default').send_message('msg 1')
 
+# To send a single message as a Hash you need to put it in a hash with `message_body` as the key.
+Shoryuken::Client.queues('default').send_message(message_body: { example: "data" })
+
 # To send multiple messages
 Shoryuken::Client.queues('default').send_messages(['msg 1', 'msg 2'])
 ```
