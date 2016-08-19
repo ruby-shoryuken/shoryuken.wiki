@@ -27,3 +27,7 @@ If you have only one dyno running `worker=1, web=0`, not matter if it's a `worke
 ## Capistrano
 
 Use [capistrano-shoryuken](https://github.com/joekhoobyar/capistrano-shoryuken).
+
+# AWS Elastic Beanstalk
+
+See [Example app for deploying Sinatra to AWS?](https://github.com/phstc/shoryuken/issues/48).
