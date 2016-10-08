@@ -40,3 +40,6 @@ You can delay a message up to 15 minutes.
 MyWorker.perform_in(60, 'Pablo') # 60 seconds
 MyWorker.perform_at(Time.now, 'Pablo')
 ```
+
+## AWS credentials
+Check [AWS credentials](https://github.com/phstc/shoryuken/wiki/AWS-credentials) to make sure you have your aws-sdk before sending messages.
