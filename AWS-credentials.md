@@ -1,4 +1,4 @@
-The AWS credentials set in the `shoryuken.yml` are only read by the `shoryuken` process. To enqueue messages from other processes, set the credentials, Shoryuken won't set them.
+The AWS credentials set in the `shoryuken.yml` are only read by the `shoryuken` process. To send messages from other processes, set the credentials, Shoryuken won't set them.
 
 ## Setting AWS credentials
 
