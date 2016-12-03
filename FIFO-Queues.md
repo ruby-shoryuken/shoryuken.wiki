@@ -1,4 +1,4 @@
-If you have a queue configured as a [FIFO Queue](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html), Shoryuken will auto detect it, and treat all messages sent to that queue as FIFO messages.
+If you a queue configured as a [FIFO Queue](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html), Shoryuken will auto detect it, and treat all messages sent to that queue as FIFO messages.
 
 ## How does that work
 
