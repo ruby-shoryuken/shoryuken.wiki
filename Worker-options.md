@@ -57,7 +57,7 @@ When `batch` is `true`, Shoryuken sends the messages in batches to the worker in
 
 One of the advantages of `batch` is when you use APIs that accept batch, for example [Keen IO](http://keen.io).
 
-The `BatchableKeenIOWorker` example below is more efficient than the `KeenIOWorker`. This better efficiency isn't a general rule, it depends on the use case.
+The `BatchableKeenIOWorker` example below is more efficient than the `KeenIOWorker`. This efficiency isn't a general rule, it depends on each use case.
 
 ```ruby
 class KeenIOWorker
@@ -81,7 +81,9 @@ class BatchableKeenIOWorker
 end
 ```
 
-[Be careful with batchable workers](https://github.com/phstc/shoryuken/wiki/Middleware#be-careful-with-batchable-workers) if you are using non default middleware, because the `sqs_msg` and `body` will be an array.
+If you are using custom middleware, check [this article](https://github.com/phstc/shoryuken/wiki/Middleware#be-careful-with-batchable-workers), the `sqs_msg` and `body` are arrays when `batch=true`.
+
+Another observation regarding to batchable workers, is if one of your message causes an exception, consequently `auto_delete` won't be executed for the ones that succeed, so all of them will become available again or moved to a dead letter queue if you have one configured and it reaches the max attempts. 
 
 ### body_parser
 
