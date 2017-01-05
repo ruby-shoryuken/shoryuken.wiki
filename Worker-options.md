@@ -81,9 +81,9 @@ class BatchableKeenIOWorker
 end
 ```
 
-If you are using custom middleware, check [this article](https://github.com/phstc/shoryuken/wiki/Middleware#be-careful-with-batchable-workers), the `sqs_msg` and `body` are arrays when `batch=true`.
+If you are using a custom middleware, check [this article](https://github.com/phstc/shoryuken/wiki/Middleware#be-careful-with-batchable-workers), the `sqs_msg` and `body` are arrays when `batch=true`.
 
-Another observation regarding to batchable workers, is if one of your message causes an exception, consequently `auto_delete` won't be executed for the ones that succeed, so all of them will become available again or moved to a dead letter queue if you have one configured and it reaches the max attempts. 
+Another important observation regarding to batchable workers, is if one of your message causes an exception, consequently `auto_delete` won't be executed for the ones that succeed, so all of them will become available again or moved to a dead letter queue if you have one configured and it reaches the max attempts. 
 
 ### body_parser
 
