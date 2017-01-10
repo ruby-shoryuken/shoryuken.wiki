@@ -136,8 +136,9 @@ class MyWorker
 end
 ```
 
-Keep in mind that AWS SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can extended to a maximum of 12 hours.
+Keep in mind that AWS SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can extended to a maximum of 12 hours. If your interval exceeds the 12 hour maximum, the middleware will automatically limit it to the maximum.
 
 > https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html
 > 
 > You can continue to call ChangeMessageVisibility to extend the visibility timeout to a maximum of 12 hours. If you try to extend beyond 12 hours, the request will be rejected.
+
