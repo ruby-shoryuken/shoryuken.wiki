@@ -32,7 +32,10 @@ Use [capistrano-shoryuken](https://github.com/joekhoobyar/capistrano-shoryuken).
 
 See [OpsWorks Recipe](https://github.com/carpet/opsworks-shoryuken).
 
-
 ## AWS Elastic Beanstalk
 
 See [Example app for deploying Sinatra to AWS?](https://github.com/phstc/shoryuken/issues/48).
+
+## systemd integration
+
+See [systemd integration](https://github.com/phstc/shoryuken/issues/320#issuecomment-282290069).
