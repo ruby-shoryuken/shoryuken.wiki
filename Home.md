@@ -15,3 +15,4 @@ Welcome to the Shoryuken wiki!
 * [[Rails Integration Active Job]]
 * [[Lifecycle Events]]
 * [OpsWorks Recipe](https://github.com/carpet/opsworks-shoryuken)
+* [[Using a local mock SQS server]]
