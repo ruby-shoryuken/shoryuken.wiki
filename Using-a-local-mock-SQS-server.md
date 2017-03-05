@@ -1,4 +1,4 @@
-It is possible to configure shoryuken to use a local mock SQS server implementation in place of Amazon's real SQS. This is useful, for example, when doing local development without an Internet connection.
+It is possible to configure Shoryuken to use a local mock SQS server implementation in place of Amazon's real SQS. This is useful, for example, when doing local development without an Internet connection.
 
 This guide will help you to configure one such mock SQS service implementation, `moto`. We'll set up `aws-sdk-ruby` and `shoryuken` to use `moto` instead of the real SQS provided by AWS.
 
@@ -26,9 +26,9 @@ To use a local SQS server, you must be running `aws-sdk` version 2.2.15 or later
 bundle update aws-sdk
 ```
 
-# Configure shoryuken to use `moto`
+# Configure Shoryuken to use `moto`
 
-We'll need to change the `:sqs_endpoint` key of shoryuken's AWS config to point to your local `moto` instance. We'll also have to disable MD5 checks from `send_message*` calls in the AWS SDK.
+We'll need to change the `:sqs_endpoint` key of Shoryuken's AWS config to point to your local `moto` instance. We'll also have to disable MD5 checks from `send_message*` calls in the AWS SDK.
 
 ```ruby
 Shoryuken.configure_client do |config|
