@@ -30,6 +30,8 @@ bundle update aws-sdk
 
 We'll need to change the `:sqs_endpoint` key of Shoryuken's AWS config to point to your local `moto` instance. We'll also have to disable MD5 checks from `send_message*` calls in the AWS SDK.
 
+## Configure Client
+
 ```ruby
 Shoryuken.configure_client do |config|
   config.aws = {
@@ -41,6 +43,8 @@ Shoryuken.configure_client do |config|
   }
 end
 ```
+
+## Configure Server
 
 ```ruby
 Shoryuken.configure_server do |config|
