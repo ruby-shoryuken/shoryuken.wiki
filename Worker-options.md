@@ -124,7 +124,7 @@ If a job raises an exception while consuming a message, [by default the message 
 
 But if you want to increase or decrease the next time a failing message will be available to be consumed again, you can use `retry_intervals` to implement an [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff).
 
-**It isn't supported when using [`batch=true`](https://github.com/phstc/shoryuken/wiki/Worker-options#batch).**
+**This feature isn't supported when using [`batch=true`](https://github.com/phstc/shoryuken/wiki/Worker-options#batch).**
 
 ```ruby
 class MyWorker
