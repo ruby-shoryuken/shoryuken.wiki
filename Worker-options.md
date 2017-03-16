@@ -131,6 +131,8 @@ class MyWorker
   include Shoryuken::Worker
 
   shoryuken_options queue: 'default', retry_intervals: [360, 1200, 3600] # 5.minutes, 20.minutes and 1.hour
+  # shoryuken_options queue: 'default', retry_intervals: ->(attempts) { calculate_next_attempt_interval(attempts) }
+
 
   def perform(sqs_msg, body); end
 end
@@ -142,3 +144,4 @@ Keep in mind that AWS SQS does not officially support exponential backoff, it's 
 > 
 > You can continue to call ChangeMessageVisibility to extend the visibility timeout to a maximum of 12 hours. If you try to extend beyond 12 hours, the request will be rejected.
 
+When using a lambda for retry intervals, if the lambda returns `nil`, Shoryuken does not exponential backoff, it raises up the exception instead.
