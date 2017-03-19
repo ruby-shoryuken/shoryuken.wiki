@@ -16,7 +16,8 @@ Below is a minimum IAM Policy required for Shoryuken to function.
 				"sqs:GetQueueUrl",
 				"sqs:ReceiveMessage",
 				"sqs:SendMessage",
-				"sqs:SendMessageBatch"
+				"sqs:SendMessageBatch",
+ 				"sqs:ListQueues"
 			],
 			"Resource": "arn:aws:REGION:ID:QUEUE_NAME"
 		}
