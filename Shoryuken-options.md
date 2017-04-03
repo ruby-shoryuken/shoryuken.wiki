@@ -1,6 +1,6 @@
 ## delay
 
-Delay is the number of seconds to pause the fetcher for a queue when it's empty.
+Delay is the number of seconds to pause fetching messages from an empty queue.
 
 Given this configuration:
 
