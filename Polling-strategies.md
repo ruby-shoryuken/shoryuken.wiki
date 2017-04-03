@@ -41,3 +41,27 @@ queues:
 ```
 
 And a queue gets empty, the queue will removed from the polling list for the number of seconds specified in `delay`. The default `delay` is 0. For example, if `queue1` was with its max weight 10, and then it gets empty, it will be removed from the polling list, and in 10 seconds later it will be added back with priority 1.
+
+## StrictPriority
+
+`StrictPriority` will cause Shoryuken to keep fetching messages from a high priority queue until it has messages.
+
+```yaml
+queues:
+  - [queue1, 3]
+  - [queue2, 2]
+  - [queue3, 1]
+```
+
+While `queue1` has messages, Shoryuken won't try to fetch message from `queue2` or `queue1`.
+
+`delay` is also supported for `StrictPriority`.
+
+For switching to `StrictPriority`, you need to set your `Shoryuken.options[:polling_strategy] = Polling::StrictPriority`.
+
+```ruby
+# initializer.rb
+Shoryuken.configure_server do |config|
+  config.options[:polling_strategy] = Polling::StrictPriority
+end
+```
