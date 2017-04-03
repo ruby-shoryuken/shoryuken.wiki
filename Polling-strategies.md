@@ -57,10 +57,9 @@ While `queue1` has messages, Shoryuken won't try to fetch message from `queue2` 
 
 `delay` is also supported for `StrictPriority`.
 
-For switching to `StrictPriority`, you need to set your `Shoryuken.options[:polling_strategy] = Polling::StrictPriority`.
+For switching to `StrictPriority`:
 
 ```ruby
-# initializer.rb
 Shoryuken.configure_server do |config|
   config.options[:polling_strategy] = Polling::StrictPriority
 end
