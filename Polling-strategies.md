@@ -44,7 +44,7 @@ And a queue gets empty, the queue will removed from the polling list for the num
 
 ## StrictPriority
 
-`StrictPriority` will cause Shoryuken to keep fetching messages from a high priority queue until it has messages.
+`StrictPriority` will cause Shoryuken to keep fetching messages from the highest priority queue until it returns no messages, it will then try the next highest priority queue, etc.
 
 ```yaml
 queues:
@@ -55,7 +55,7 @@ queues:
 
 While `queue1` has messages, Shoryuken won't try to fetch message from `queue2` or `queue1`.
 
-`delay` is also supported for `StrictPriority`.
+`delay` is also supported for `StrictPriority`. With `delay` being 0, every iteration will cause Shoryuken to try the queues in priority order, stopping once it finds a job.
 
 For switching to `StrictPriority`:
 
