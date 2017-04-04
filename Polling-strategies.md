@@ -40,7 +40,7 @@ queues:
   - [queue3, 1]
 ```
 
-And a queue gets empty, the queue will removed from the polling list for the number of seconds specified in `delay`. The default `delay` is 0. For example, if `queue1` was with its max weight 10, and then it gets empty, it will be removed from the polling list, and in 10 seconds later it will be added back with priority 1.
+when a queue gets empty, the queue will be removed be paused for the number of seconds specified in `delay`. The default `delay` is 0. For example, if `queue1` was with its max weight 10, and then it returns no message, it will be paused, and 10 seconds later it will be added back with priority 1.
 
 ## StrictPriority
 
