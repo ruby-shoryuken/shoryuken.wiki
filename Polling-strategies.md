@@ -40,7 +40,7 @@ queues:
   - [queue3, 1]
 ```
 
-When a queue gets empty, the queue will be paused for the number of seconds specified in `delay`. The default `delay` is 0. If `queue1` was with its max weight 10, then it returns no message, it will be paused for 10 seconds.
+When a queue gets empty, the queue will be paused for the number of seconds specified in `delay`. The default `delay` is 0. For example: if `queue1` returns no message, it will be paused for 10 seconds.
 
 ## StrictPriority
 
