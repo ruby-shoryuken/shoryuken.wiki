@@ -34,13 +34,13 @@ We'll need to change the `:sqs_endpoint` key of Shoryuken's AWS config to point 
 
 ```ruby
 Shoryuken.configure_client do |config|
-  config.aws = {
+  config.sqs_client = Aws::SQS::Client.new(
+    region: ENV["AWS_REGION"],
+    access_key_id: ENV["AWS_ACCESS_KEY_ID"],
     secret_access_key: ENV["AWS_SECRET_ACCESS_KEY"],
-    access_key_id:     ENV["AWS_ACCESS_KEY_ID"],
-    region:            ENV["AWS_REGION"],
-    sqs_endpoint:      'http://localhost:4576',
-    verify_checksums:  false,
-  }
+    endpoint: 'http://localhost:4576',
+    verify_checksums: false
+  )
 end
 ```
 
@@ -48,12 +48,12 @@ end
 
 ```ruby
 Shoryuken.configure_server do |config|
-  config.aws = {
+  config.sqs_client = Aws::SQS::Client.new(
+    region: ENV["AWS_REGION"],
+    access_key_id: ENV["AWS_ACCESS_KEY_ID"],
     secret_access_key: ENV["AWS_SECRET_ACCESS_KEY"],
-    access_key_id:     ENV["AWS_ACCESS_KEY_ID"],
-    region:            ENV["AWS_REGION"],
-    sqs_endpoint:      'http://localhost:4576',
-    verify_checksums:  false,
-  }
+    endpoint: 'http://localhost:4576',
+    verify_checksums: false
+  )
 end
 ```
