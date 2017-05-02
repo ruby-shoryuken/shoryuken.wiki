@@ -10,6 +10,10 @@ Shoryuken.configure_server do |config|
     keep_on_keeping_on
   end
 
+  config.on(:dispatch) do
+    dispatching_jobs_to_available_workers
+  end
+
   config.on(:shutdown) do
     stop_the_world
   end
