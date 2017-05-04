@@ -130,7 +130,7 @@ But if you want to increase or decrease the next time a failing message will be 
 class MyWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'default', retry_intervals: [360, 1200, 3600] # 5.minutes, 20.minutes and 1.hour
+  shoryuken_options queue: 'default', retry_intervals: [300, 1200, 3600] # 5.minutes, 20.minutes and 1.hour
   # shoryuken_options queue: 'default', retry_intervals: ->(attempts) { calculate_next_attempt_interval(attempts) }
 
 
