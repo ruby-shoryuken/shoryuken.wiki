@@ -1,11 +1,11 @@
-If you a queue configured as a [FIFO Queue](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html), Shoryuken will auto detect it, and just work ✨ 
+If you have a queue configured as a [FIFO Queue](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html), Shoryuken will auto detect it, and just work ✨ 
 
 ## How does that work
 
 If you send a message using [`perform_async`](https://github.com/phstc/shoryuken/wiki/Sending-a-message) or [ActiveJob](https://github.com/phstc/shoryuken/wiki/Rails-Integration-Active-Job), Shoryuken will automatically set the Message Group ID to `ShoryukenMessage` and the Message Deduplication ID to a SHA-256 hash based on the message body.
 
 If you want to set specific values to Message Group ID and Message Deduplication ID, 
-you should use `send_message` to set them:
+you should use `send_message` instead:
 
 ```ruby
 Shoryuken::Client.queues('default').send_message(message_body: 'body', message_group_id: 'id', message_deduplication_id: 'id')
