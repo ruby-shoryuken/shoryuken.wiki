@@ -1,4 +1,4 @@
-The preferable way of configuring queues in Shoryuken is using the queue name, but in case you want to configure the URL, Shoryuken also supports that:
+The preferable way of configuring queues in Shoryuken is using their names, but in case you want to configure the URL, Shoryuken also supports that:
 
 ### Via shoryuken.yml
 
