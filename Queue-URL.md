@@ -8,7 +8,7 @@ delay: 10
 queues:
   - ['https://sqs.us-east-1.amazonaws.com/account-id/queue-name', 1]
 ```
-### Via CLI arg
+### Via CLI
 
 ```shell
 shoryuken -r ./workers.rb -q https://sqs.us-east-1.amazonaws.com/account-id/queue-name
