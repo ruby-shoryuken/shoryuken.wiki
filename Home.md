@@ -11,7 +11,6 @@ Welcome to the Shoryuken wiki!
 * [[Sending a message]]
 * [[From Sidekiq to Shoryuken]]
 * [[Deployment]]
-* [[SNS Topics]]
 * [[Rails Integration Active Job]]
 * [[Lifecycle Events]]
 * [OpsWorks Recipe](https://github.com/carpet/opsworks-shoryuken)
