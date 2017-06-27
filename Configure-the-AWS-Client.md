@@ -9,7 +9,7 @@ You can read about these in more detail [here](http://docs.aws.amazon.com/sdkfor
 
 ## SQS client
 
-If you need to change specific SQS client options, such as `wait_time_seconds`, you can do it through an initializer as follows:
+If you need to change specific SQS client options, such as `wait_time_seconds` ([SQS Long Polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-long-polling.html)), you can do it through an initializer as follows:
 
 ```ruby
 Shoryuken.sqs_client_receive_message_opts = {
