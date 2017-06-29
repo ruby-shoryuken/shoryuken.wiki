@@ -1,4 +1,4 @@
-You can tell Shoryuken to load your Rails application by passing the `-R` or `--rails` flag to the "shoryuken" command.
+You can tell Shoryuken to load your Rails application by passing the `-R` or `--rails` flag to the `shoryuken` command.
 
 If you load Rails, and assuming your workers are located in the `app/jobs` directory, they will be auto-loaded. This means you don't need to require them explicitly with `-r`.
 
@@ -49,11 +49,11 @@ class ProcessPhotoJob < ActiveJob::Base
 end
 ```
 
-Delayed mailers, ActiveRecord serialization, etc. all work.
+Delayed mailers, ActiveRecord serialization, etc - all work.
 
 See [Active Job docs](http://edgeguides.rubyonrails.org/active_job_basics.html) for more info.
 
-*Note:* When queueing jobs to be performed in the future (e.g when setting the `wait` or `wait_until` Active Job options), SQS limits the amount of time to 15 minutes. Shoryuken will raise an exception if you attempt to schedule a job further into the future than this limit.
+*Note:* When queueing jobs to be performed in the future (e.g. when setting the `wait` or `wait_until` Active Job options), SQS limits the amount of time to 15 minutes (see [`delay_seconds](https://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#send_message-instance_method)). Shoryuken will raise an exception if you attempt to schedule a job further into the future than this limit.
 
 *Note:* Active Job allows you to [prefix the queue names](http://edgeguides.rubyonrails.org/active_job_basics.html#queues) of all jobs. Shoryuken supports this behavior natively. By default, though, queue names defined in the config file (or passed to the CLI), are not prefixed in the same way. To have Shoryuken honor Active Job prefixes you must enable that option explicitly. A good place to do that in Rails is in an initializer:
 
