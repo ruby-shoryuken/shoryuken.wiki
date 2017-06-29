@@ -1,4 +1,4 @@
-`shoryuken_options` is only available in Shoryuken workers. It isn't supported in Active Job.
+*Note:* `shoryuken_options` is only available in Shoryuken workers. It isn't supported in Active Job.
 
 ### queue
 
@@ -69,23 +69,14 @@ Another important observation regarding to batchable workers, is if one of your 
 
 ### body_parser
 
-The `body_parser` allows to parse the body before calling the `perform` method. It accepts symbols: `:json` or `:text` or a block returning the body or a class that responds to `.parse`. Default `:text`.
+The `body_parser` allows you to parse the body before calling the `perform` method. It accepts: `:json`, `:text`, a block or a class that responds to `.parse`. Default `:text`.
 
 ```ruby
-class MyWorker
-  include Shoryuken::Worker
+shoryuken_options queue: 'default', body_parser: :json
 
-  shoryuken_options queue: 'default', body_parser: :json
-  # shoryuken_options queue: 'default', body_parser: ->(sqs_msg){ REXML::Document.new(sqs_msg.body) }
-  # shoryuken_options queue: 'default', body_parser: JSON
+shoryuken_options queue: 'default', body_parser: ->(sqs_msg){ REXML::Document.new(sqs_msg.body) }
 
-
-  def perform(sqs_msg, hash)
-    puts hash['name']
-
-    sqs_msg.delete
-  end
-end
+shoryuken_options queue: 'default', body_parser: JSON
 ```
 
 ### auto_visibility_timeout
