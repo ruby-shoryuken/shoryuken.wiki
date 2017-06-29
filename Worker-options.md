@@ -1,55 +1,37 @@
-## shoryuken_options(...)
+`shoryuken_options` is only available in Shoryuken workers. It isn't supported in Active Job.
 
 ### queue
 
 The `queue` option associates a queue with a worker.
 
 ```ruby
-class MyWorker
+class HelloWorker
   include Shoryuken::Worker
   
-  shoryuken_options queue: 'my_queue'
-  
-  def perform(sqs_msg, body); end
+  shoryuken_options queue: 'hello'
 end
 ```
-
 
 You can also pass a block to define the queue:
 
 ```ruby
-class MyWorker
-  include Shoryuken::Worker
-  
-  shoryuken_options queue: ->{ "#{ENV['APPLICATION_ENV']}_my_queue" }
-
-  # shoryuken_options queue: ->{ "#{Socket.gethostname}_my_queue" }
-    
-  def perform(sqs_msg, body); end
-end
+shoryuken_options queue: ->{ "#{ENV['RAILS_ENV']}-hello" }
+shoryuken_options queue: ->{ "#{Socket.gethostname}-hello" }
 ```
 
 Or an array to associate multiple queues to a single worker:
 
 ```ruby
-class MyWorker
-  include Shoryuken::Worker
-  
-  shoryuken_options queue: %w[queue1 queue2 queue3]
-
-  # shoryuken_options queue: ->{ load_queue_names # a method that returns an array }
-    
-  def perform(sqs_msg, body); end
-end
+shoryuken_options queue: %w[queue1 queue2 queue3]
 ```
 
 ### auto_delete
 
-When `auto_delete` is `true`, Shoryuken deletes the messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
+When enabled, Shoryuken auto deletes messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
 
 As `auto_delete` is `false` by default, remember to set it to `true` or call `sqs_msg.delete` before ending the `perform` method, otherwise the messages will get back to the queue, becoming available to be consumed again.
 
-_Note: `auto_delete` is `true` by default when using Active Job._
+*Note:* `auto_delete` is `true` by default when using Active Job.
 
 ### batch
 
