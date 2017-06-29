@@ -97,33 +97,24 @@ When it's enabled, 5 seconds before the default visibility timeout expires, Shor
 > Be generous while configuring the default visibility_timeout for a queue. If your worker in the worst case takes 2 minutes to consume a message, set the visibility_timeout to at least 4 minutes. It doesn't hurt and it will be better than having the same message being consumed more than the expected.
 > http://www.pablocantero.com/blog/2014/11/29/sqs-to-the-rescue/
 
-*Note:* `auto_visibility_timeout  isn't supported when using [`batch=true`](https://github.com/phstc/shoryuken/wiki/Worker-options#batch).
+*Note:* This feature isn't supported when using [`batch=true`](https://github.com/phstc/shoryuken/wiki/Worker-options#batch).
 
 
 ### retry_intervals
 
-If a job raises an exception while consuming a message, [by default the message will be available to be consumed again after its expiration (visibility) timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html).
+If a worker raises an exception while consuming a message, [by default the message will be available to be consumed again after its visibility timeout expiration](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html).
 
 But if you want to increase or decrease the next time a failing message will be available to be consumed again, you can use `retry_intervals` to implement an [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff).
 
-**This feature isn't supported when using [`batch=true`](https://github.com/phstc/shoryuken/wiki/Worker-options#batch).**
+*Note:* This feature isn't supported when using [`batch=true`](https://github.com/phstc/shoryuken/wiki/Worker-options#batch).
 
 ```ruby
-class MyWorker
-  include Shoryuken::Worker
-
-  shoryuken_options queue: 'default', retry_intervals: [300, 1200, 3600] # 5.minutes, 20.minutes and 1.hour
-  # shoryuken_options queue: 'default', retry_intervals: ->(attempts) { calculate_next_attempt_interval(attempts) }
-
-
-  def perform(sqs_msg, body); end
-end
+shoryuken_options retry_intervals: [300, 1200, 3600] # 5.minutes, 20.minutes and 1.hour
+shoryuken_options retry_intervals: ->(attempts) { calculate_next_attempt_interval(attempts) }
 ```
 
-Keep in mind that AWS SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can extended to a maximum of 12 hours. If your interval exceeds the 12 hour maximum, the middleware will automatically limit it to the maximum.
+Keep in mind that Amazon SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can extended to a maximum of 12 hours. If your interval exceeds the 12 hour maximum, the middleware will automatically limit it to the maximum.
 
 > https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html
-> 
+>
 > You can continue to call ChangeMessageVisibility to extend the visibility timeout to a maximum of 12 hours. If you try to extend beyond 12 hours, the request will be rejected.
-
-When using a lambda for retry intervals, if the lambda returns `nil`, Shoryuken does not exponential backoff, it raises up the exception instead.
