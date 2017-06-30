@@ -27,61 +27,58 @@ shoryuken_options queue: %w[queue1 queue2 queue3]
 
 ### auto_delete
 
-When it's enabled, Shoryuken auto deletes messages after their consumption, but only in case the worker doesn't raise any exception during the consumption. Default `false`.
+Default: `false`
 
-As `auto_delete` is `false` by default, remember to set it to `true` or call `sqs_msg.delete` before ending the `perform` method, otherwise the messages will get back to the queue, becoming available to be consumed again.
+When it's enabled, Shoryuken auto deletes messages after their consumption, but only in case, the worker doesn't raise any exception during the consumption.
+
+As `auto_delete` is `false` by default, remember to set it to `true` or call `sqs_msg.delete` before ending the `perform` method, otherwise, the messages will get back to the queue, becoming available to be consumed again.
 
 *Note:* `auto_delete` is `true` by default when using Active Job.
 
 ### batch
 
-When `batch` is `true`, Shoryuken sends the messages in batches to the worker instead of individually. Default `false`.
+Default: `false`
+
+When `batch` is `true`, Shoryuken sends the messages in batches instead of individually.
 
 One of the advantages of `batch` is when you use APIs that accept batch, for example [Keen IO](http://keen.io).
 
-The `BatchableKeenIOWorker` example below is more efficient than the `KeenIOWorker`. This efficiency isn't a general rule, it depends on each use case.
 
 ```ruby
 class KeenIOWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'keen_io', auto_delete: true, body_parser: :json
-
-  def perform(sqs_msg, event)    
-    Keen.publish 'stats', event
-  end
-end
-
-class BatchableKeenIOWorker
-  include Shoryuken::Worker
-
-  shoryuken_options queue: 'keen_io', auto_delete: true, batch: true, body_parser: :json
+  shoryuken_options queue: 'keen-io', auto_delete: true, batch: true, body_parser: :json
 
   def perform(sqs_msgs, events)
-    Keen.publish_batch 'stats' => events
+    Keen.publish_batch('stats' => events)
   end
 end
 ```
 
 If you are using a custom middleware, check [this article](https://github.com/phstc/shoryuken/wiki/Middleware#be-careful-with-batchable-workers), the `sqs_msg` and `body` are arrays when `batch=true`.
 
-Another important observation regarding to batchable workers, is if one of your message causes an exception, consequently `auto_delete` won't be executed for the ones that succeed, so all of them will become available again or moved to a dead letter queue if you have one configured and it reaches the max attempts. 
+Another important observation regarding batchable workers is if one of your messages causes an exception, consequently `auto_delete` won't be executed for any message.
 
 ### body_parser
 
-The `body_parser` allows you to parse the body before calling the `perform` method. It accepts: `:json`, `:text`, a block or a class that responds to `.parse`. Default `:text`.
+Default: `:text`
+
+The `body_parser` allows you to parse the body before calling the `perform` method. It accepts: `:json`, `:text`, a block or a class that responds to `.parse`.
 
 ```ruby
-shoryuken_options queue: 'default', body_parser: :json
+shoryuken_options body_parser: :json
 
-shoryuken_options queue: 'default', body_parser: ->(sqs_msg){ REXML::Document.new(sqs_msg.body) }
+shoryuken_options body_parser: ->(sqs_msg){ REXML::Document.new(sqs_msg.body) }
 
-shoryuken_options queue: 'default', body_parser: JSON
+shoryuken_options body_parser: JSON
 ```
 
 ### auto_visibility_timeout
 
-Although, I strongly recommend to set the [visibility timeout](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) to a super pessimistic value, sometimes we can't control it. So, for these cases, you can enable the `auto_visibility_timeout` by setting its value to `true`. Default `false`
+Default: `false`
+
+Although I strongly recommend setting the [visibility timeout](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) to a super pessimistic value, sometimes we can't control it. So, for these cases, you can enable the `auto_visibility_timeout` by setting its value to `true`.
 
 When it's enabled, 5 seconds before the default visibility timeout expires, Shoryuken will reset it to its original value again. 
 
