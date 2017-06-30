@@ -46,7 +46,7 @@ end
 
 ## Rejecting messages with middleware
 
-You can omit the `yield` call in case you want to reject a message consumption.
+If you don't `yield` in a Middleware, it will reject the message.
 
 ```ruby
 class RejectInvalidMessagesMiddleware
