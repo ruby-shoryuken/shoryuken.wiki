@@ -28,7 +28,7 @@ end
 
 This feature works for Rails 4+, but needs to be confirmed for older versions.
 
-#### Active Job Support
+### Active Job Support
 
 Yes, Shoryuken supports Active Job! This means that you can put your jobs in processor-agnostic `ActiveJob::Base` subclasses, and change processors whenever you want (or better yet, switch to Shoryuken from another processor easily!).
 
