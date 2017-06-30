@@ -1,4 +1,4 @@
-## Basic usage
+## Basic middleware
 
 ```ruby
 class MyMiddleware
