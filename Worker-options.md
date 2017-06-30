@@ -1,4 +1,4 @@
-*Note:* `shoryuken_options` is only available in Shoryuken workers. It isn't supported in Active Job jobs.
+*Note:* `shoryuken_options` is only available in Shoryuken workers. It isn't supported in [Active Job jobs](https://github.com/phstc/shoryuken/wiki/Rails-Integration-Active-Job).
 
 ### queue
 
