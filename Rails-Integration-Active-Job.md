@@ -1,3 +1,6 @@
+*Note:* [`shoryuken_options` is only available in Shoryuken workers](https://github.com/phstc/shoryuken/wiki/Worker-options
+). It isn't supported in Active Job jobs.
+
 You can tell Shoryuken to load your Rails application by passing the `-R` or `--rails` flag to the `shoryuken` command.
 
 If you load Rails, and assuming your workers are located in the `app/jobs` directory, they will be auto-loaded. This means you don't need to require them explicitly with `-r`.
