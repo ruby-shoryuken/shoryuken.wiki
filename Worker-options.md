@@ -93,7 +93,7 @@ When it's enabled, 5 seconds before the default visibility timeout expires, Shor
 
 ### retry_intervals
 
-If a worker raises an exception while consuming a message, [by default the message will be available to be consumed again after its visibility timeout expiration](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html).
+If a worker raises an exception while consuming a message, and does not delete the message, [this message will be available to be consumed again after its visibility timeout expiration](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html).
 
 But if you want to increase or decrease the next time a failing message will be available to be consumed again, you can use `retry_intervals` to implement an [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff).
 
@@ -104,7 +104,7 @@ shoryuken_options retry_intervals: [300, 1200, 3600] # 5.minutes, 20.minutes and
 shoryuken_options retry_intervals: ->(attempts) { calculate_next_attempt_interval(attempts) }
 ```
 
-Keep in mind that Amazon SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can extended to a maximum of 12 hours. If your interval exceeds the 12 hour maximum, the middleware will automatically limit it to the maximum.
+Keep in mind that Amazon SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can be extended to up to 12 hours. If your interval exceeds the 12 hour maximum, Shoryuken will automatically cap it to the maximum allowed.
 
 > https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html
 >
