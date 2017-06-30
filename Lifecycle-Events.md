@@ -19,5 +19,3 @@ Shoryuken.configure_server do |config|
   end
 end
 ```
-
-This can be particularly useful for running additional Celluloid actors along with the Shoryuken processor.
