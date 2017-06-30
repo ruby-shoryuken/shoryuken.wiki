@@ -10,7 +10,7 @@ class MyMiddleware
 end
 ```
 
-### Registering global middleware
+### Registering a global middleware
 
 ```ruby
 Shoryuken.configure_server do |config|
