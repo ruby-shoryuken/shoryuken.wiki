@@ -60,8 +60,3 @@ See [Active Job docs](http://edgeguides.rubyonrails.org/active_job_basics.html) 
 ```ruby
 Shoryuken.active_job_queue_name_prefixing = true
 ```
-
-### shoryuken_options
-
-[`shoryuken_options` is only available in Shoryuken workers](https://github.com/phstc/shoryuken/wiki/Worker-options
-). It isn't supported in Active Job jobs.
