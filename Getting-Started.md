@@ -23,7 +23,7 @@ bundle exec shoryuken sqs create hello
 ### Start Shoryuken
 
 ```shell
-bundle exec shoryuken -q my-queue -r ./hello_worker.rb
+bundle exec shoryuken -q hello -r ./hello_worker.rb
 ```
 
 ### Enqueue a message
@@ -31,3 +31,48 @@ bundle exec shoryuken -q my-queue -r ./hello_worker.rb
 ```ruby
 HelloWorker.perform_async('Ken')
 ```
+
+## Rails
+
+### Create a job
+
+```ruby
+# app/jobs/hello_job.rb
+class HelloJob < ActiveJob::Base
+  queue_as 'hello'
+
+  def perform(name)
+    puts "Hello, #{name}"
+  end
+end
+```
+
+### Create a queue
+
+```shell
+bundle exec shoryuken sqs create hello
+```
+
+### Set Shoryuken as the `queue_adapter`
+
+```ruby
+# config/application.rb
+module YourApp
+  class Application < Rails::Application
+    config.active_job.queue_adapter = :shoryuken
+  end
+end
+```
+
+### Start Shoryuken
+
+```shell
+bundle exec shoryuken -q hello -R
+```
+
+### Enqueue a message
+
+```ruby
+HelloJob.perform_later('Ken')
+```
+
