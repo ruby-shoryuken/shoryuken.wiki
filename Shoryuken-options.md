@@ -59,4 +59,6 @@ queues:
 
 The setup above will cause Shoryuken to fetch messages in cycles of `queue1` 8 times, then `queue2` 4 times, then `queue3` once, then repeat.
 
-*Note:* Each fetch can fetch up to 10 messages at time (SQS limitation). The fetch will also depend on the `concurrency` and available workers at the time of the fetch. If you have configured `concurrency: 25` and you have 20 busy workers, the maximum Shoryuken will catch 5. 
+*Note:* Each fetch can fetch up to 10 messages at time (SQS limitation). The fetch size will also depend on the available workers at the time of the fetch.
+
+*Note:* The queue priorities starts always at 1, and increases one-by-one until it reaches the max configured for every successful fetch returning messages. Similar happens when a queue reaches its maximum then gets empty, Shoryuken will decrease its priority one-by-one until starts to receive messages.
