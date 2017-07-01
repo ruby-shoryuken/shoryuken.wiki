@@ -19,15 +19,12 @@ Some options available in the configuration file, are not available in the CLI, 
 
 ## delay
 
-Delay is the number of seconds to pause fetching messages from an empty queue.
+Delay is the number of seconds to pause fetching from when an empty queue.
 
 Given this configuration:
 
 ```yaml
-delay: 25,
-queues:
-  - [queue1, 1]
-  - [queue2, 2]
+delay: 25
 ```
 
 If Shoryuken tries to fetch messages from `queue1` and it has no messages, Shoryuken will pause the fetcher for `queue1` for 25 seconds, `queue2` will not be affected.
