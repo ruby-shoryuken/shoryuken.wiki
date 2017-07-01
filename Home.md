@@ -6,6 +6,7 @@ Welcome to the Shoryuken wiki!
 * [[Shoryuken options]]
 * [[From Sidekiq to Shoryuken]]
 * [[Long Polling]]
+* [[Processing Groups]]
 * [[Middleware]]
 * [[Retrying a message]]
 * [[Sending a message]]
