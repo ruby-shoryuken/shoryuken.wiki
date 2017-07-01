@@ -53,7 +53,7 @@ end
 bundle exec shoryuken sqs create hello
 ```
 
-### Set Shoryuken as the `queue_adapter`
+### Set the queue backend
 
 ```ruby
 # config/application.rb
