@@ -15,7 +15,7 @@ queues:
 
 When using a configuration file, you must set via CLI `shoryuken -C ./config/shoryuken.yml`, otherwise Shoryuken won't use it.
 
-Some options available in the configuration file, are not available in the CLI, for checking all options available in the CLI: `shoryuken help start`.
+Some options available in the configuration file, are not available in the CLI. For checking all options available in the CLI: `shoryuken help start`.
 
 ## delay
 
