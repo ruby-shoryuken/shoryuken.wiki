@@ -69,4 +69,6 @@ The setup above will cause Shoryuken to fetch messages in cycles of `queue1` 8 t
 
 Default: `25`
 
-Concurrency is the number of threads available for processing messages. `concurrency: 25` means that Shoryuken will try to process up to 25 messages at time.
+Concurrency is the number of threads available for processing messages at time. Be careful with changing this value, otherwise you could crush your machine with I/O.
+
+*Note:* When accessing databases (`ActiveRecord`) or other resources with `pool` support in your workers, make sure to set `pool` size with the same value or higher than the concurrency set in Shoryuken.
