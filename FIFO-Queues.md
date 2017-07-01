@@ -11,6 +11,8 @@ you should use `send_message` instead:
 Shoryuken::Client.queues('default').send_message(message_body: 'body', message_group_id: 'id', message_deduplication_id: 'id')
 ```
 
+*Note:* If you want to make sure that messages within the same Message Group ID get processed one at time, you will need to set [`concurrency: 1`](https://github.com/phstc/shoryuken/wiki/Shoryuken-options#concurrency). [[Processing Groups]] can be a good alternative for that, in case we don't want to set `concurrency: 1` for all queues.
+
 ## Receiving messages
 
 There's no special configuration needed to receive FIFO messages, you only need to configure the queue in the [same way you would if it was a standard queue](https://github.com/phstc/shoryuken/wiki/Shoryuken-options#queues).
