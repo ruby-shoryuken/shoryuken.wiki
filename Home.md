@@ -10,5 +10,4 @@ Welcome to the Shoryuken wiki!
 * [[Retrying a message]]
 * [[Sending a message]]
 * [[Deployment]]
-* [OpsWorks Recipe](https://github.com/carpet/opsworks-shoryuken)
 * [[Using a local mock SQS server]]
