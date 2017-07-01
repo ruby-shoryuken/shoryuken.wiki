@@ -30,7 +30,7 @@ This feature works for Rails 4+, but needs to be confirmed for older versions.
 
 ### Active Job Support
 
-Yes, Shoryuken supports [Active Job](http://edgeguides.rubyonrails.org/active_job_basics.html) 🎉 This means that you can put your jobs in processor-agnostic `ActiveJob::Base` subclasses, and change processors whenever you want (or better yet, switch to Shoryuken from another processor easily!).
+Yes, Shoryuken supports [Active Job](http://edgeguides.rubyonrails.org/active_job_basics.html)! 🎉 This means that you can put your jobs in processor-agnostic `ActiveJob::Base` subclasses, and change processors whenever you want (or better yet, switch to Shoryuken from another processor easily!).
 
 It works as expected once your [queuing backend is set](http://edgeguides.rubyonrails.org/active_job_basics.html#setting-the-backend) to `:shoryuken`. Just put your job in `app/jobs`. Here's an example:
 
