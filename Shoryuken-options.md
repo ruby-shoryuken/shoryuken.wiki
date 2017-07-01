@@ -1,19 +1,19 @@
 Shoryuken options can be set via CLI:
 
 ```shell
-shoryuken -q my-queue -l ./shoryuken.log -p ./shoryuken.pid
+shoryuken -q queue1 -l ./shoryuken.log -p ./shoryuken.pid
 ```
 or via configuration file: 
 
 ```yaml
-# shoryuken.yml
+# config/shoryuken.yml
 logfile: ./shoryuken.log
 pidfile: ./shoryuken.pid
 queues: 
-  - my-queue
+  - queue1
 ```
 
-When using a configuration file, you must set via CLI `shoryuken -C ./shoryuken.yml`, otherwise Shoryuken won't use it.
+When using a configuration file, you must set via CLI `shoryuken -C ./config/shoryuken.yml`, otherwise Shoryuken won't use it.
 
 Some options available in the configuration file, are not available in the CLI, for checking all options available in the CLI: `shoryuken help start`.
 
