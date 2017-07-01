@@ -44,7 +44,7 @@ class MyWorker
 end
 ```
 
-## Rejecting messages with middleware
+## Rejecting messages with a middleware
 
 If you don't `yield` in a Middleware, it will reject the message.
 
