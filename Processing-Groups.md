@@ -1,4 +1,4 @@
-Processing Groups is a way to set specific configurations, such as `queues`, `concurrency`, `long polling` for a set of queues or a single queue.
+Processing Groups is a way to set specific configurations, such as `queues`, `concurrency`, `long polling` for a set of queues or a single one.
 
 Given this configuration:
 
