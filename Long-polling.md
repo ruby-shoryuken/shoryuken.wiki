@@ -3,5 +3,5 @@ By default Shoryuken does not use [`long polling`](https://docs.aws.amazon.com/A
 
 ```ruby
 # config/initializers/shoryuken.rb
-Shoryuken.sqs_client_receive_message_opts = { wait_time_seconds: 20 } # must be between 0 and 20 seconds
+Shoryuken.sqs_client_receive_message_opts = { wait_time_seconds: 20 }
 ```
