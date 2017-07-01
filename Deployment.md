@@ -2,23 +2,21 @@
 
 Add `worker` in your [Procfile](https://devcenter.heroku.com/articles/procfile):
 
-```Procfile
+```shell
 worker: bundle exec shoryuken ...
 ```
 
 Then:
 
-```sh
+```shel
 heroku ps:scale worker=1
 ```
 
-Shoryuken does not require a `web` process. You can disable `web` if you don't need it.
+Shoryuken does not require a `web` process, so you can disable `web`, in case you don't need it.
 
-```sh
+```shell
 heroku ps:scale web=0
 ```
-
-If you have only one dyno running `worker=1, web=0`, not matter if it's a `worker`, you will be on the [Heroku free tier](https://devcenter.heroku.com/articles/usage-and-billing#750-free-dyno-hours-per-app)!
 
 ## Capistrano
 
@@ -30,7 +28,7 @@ See [OpsWorks Recipe](https://github.com/carpet/opsworks-shoryuken).
 
 ## AWS Elastic Beanstalk
 
-See [Example app for deploying Sinatra to AWS?](https://github.com/phstc/shoryuken/issues/48)
+See [Example app for deploying Sinatra to AWS](https://github.com/phstc/shoryuken/issues/48).
 
 ## systemd integration
 
