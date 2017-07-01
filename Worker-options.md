@@ -2,6 +2,8 @@
 
 ### queue
 
+Default: `default`
+
 The `queue` option associates a queue with a worker.
 
 ```ruby
@@ -89,6 +91,8 @@ When it's enabled, 5 seconds before the default visibility timeout expires, Shor
 
 
 ### retry_intervals
+
+Default: `nil`
 
 If a worker raises an exception while consuming a message, and does not delete the message, [this message will be available to be consumed again after its visibility timeout expiration](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html).
 
