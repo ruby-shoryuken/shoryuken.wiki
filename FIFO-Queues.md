@@ -1,6 +1,6 @@
 If you have a queue configured as a [FIFO Queue](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html), Shoryuken will auto detect it, and just work ✨ 
 
-## How does that work
+## How does that work?
 
 If you send a message using [`perform_async`](https://github.com/phstc/shoryuken/wiki/Sending-a-message) or [ActiveJob](https://github.com/phstc/shoryuken/wiki/Rails-Integration-Active-Job), Shoryuken will automatically set the Message Group ID to `ShoryukenMessage` and the Message Deduplication ID to a SHA-256 hash based on the message body.
 
