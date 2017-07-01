@@ -30,7 +30,7 @@ This feature works for Rails 4+, but needs to be confirmed for older versions.
 
 ### Active Job Support
 
-Yes, Shoryuken supports Active Job! This means that you can put your jobs in processor-agnostic `ActiveJob::Base` subclasses, and change processors whenever you want (or better yet, switch to Shoryuken from another processor easily!).
+Yes, Shoryuken supports [Active Job](http://edgeguides.rubyonrails.org/active_job_basics.html) 🎉! This means that you can put your jobs in processor-agnostic `ActiveJob::Base` subclasses, and change processors whenever you want (or better yet, switch to Shoryuken from another processor easily!).
 
 It works as expected once your [queuing backend is set](http://edgeguides.rubyonrails.org/active_job_basics.html#setting-the-backend) to `:shoryuken`. Just put your job in `app/jobs`. Here's an example:
 
@@ -48,8 +48,6 @@ class ProcessPhotoJob < ActiveJob::Base
   end
 end
 ```
-
-See [Active Job docs](http://edgeguides.rubyonrails.org/active_job_basics.html) for more info.
 
 *Note:* When queueing jobs to be performed in the future (e.g. when setting the `wait` or `wait_until` Active Job options), SQS limits the amount of time to 15 minutes (see [`delay_seconds`](https://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#send_message-instance_method)). Shoryuken will raise an exception if you attempt to schedule a job further into the future than this limit.
 
