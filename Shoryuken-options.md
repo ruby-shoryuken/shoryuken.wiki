@@ -1,3 +1,7 @@
+Shoryuken options can be set via CLI: `shoryuken -q QUEUE-NAME` or via a configuration file: `shoryuken.yml`. When using a configuration file, you must set via CLI `shoryuken -C ./shoryuken.yml`.
+
+Some options available via a configuration file, are not available in the CLI, for checking all options available in the CLI, try `shoryuken help start`.
+
 ## delay
 
 Delay is the number of seconds to pause fetching messages from an empty queue.
