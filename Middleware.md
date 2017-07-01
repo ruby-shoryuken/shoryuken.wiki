@@ -46,7 +46,7 @@ end
 
 ## Rejecting messages with a middleware
 
-If you don't `yield` in a Middleware, it will reject the message.
+If you don't `yield` in a Middleware, no other middleware or worker will process it.
 
 ```ruby
 class RejectInvalidMessagesMiddleware
