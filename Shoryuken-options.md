@@ -1,6 +1,21 @@
-Shoryuken options can be set via CLI: `shoryuken -q QUEUE-NAME` or via a configuration file: `shoryuken.yml`. When using a configuration file, you must set via CLI `shoryuken -C ./shoryuken.yml`, otherwise Shoryuken won't use it.
+Shoryuken options can be set via CLI:
 
-Some options available via a configuration file, are not available in the CLI, for checking all options available in the CLI, try `shoryuken help start`.
+```shell
+shoryuken -q QUEUE-NAME -l ./shoryuken.log -p ./shoryuken.pid
+```
+or via configuration file: 
+
+```yaml
+# shoryuken.yml
+logfile: ./shoryuken.log
+pidfile: ./shoryuken.pid
+queues: 
+  - QUEUE-NAME
+```
+
+When using a configuration file, you must set via CLI `shoryuken -C ./shoryuken.yml`, otherwise Shoryuken won't use it.
+
+Some options available in the configuration file, are not available in the CLI, for checking all options available in the CLI: `shoryuken help start`.
 
 ## delay
 
