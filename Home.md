@@ -5,7 +5,7 @@ Welcome to the Shoryuken wiki!
 * [[Worker options]]
 * [[Shoryuken options]]
 * [[From Sidekiq to Shoryuken]]
-* [[Long Polling]
+* [[Long Polling]]
 * [[Middleware]]
 * [[Creating a queue]]
 * [[Retrying a message]]
