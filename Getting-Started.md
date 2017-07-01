@@ -1,4 +1,4 @@
-## Plain ruby
+## Plain Ruby
 
 ### Create a worker
 
