@@ -31,7 +31,7 @@ groups:
 
 ### Polling strategy per group
 
-For defining a [[Polling strategy]] per group, you can set it a follows:
+For defining a [[Polling strategies]] per group, you can set it a follows:
 
 ```ruby
 Shoryuken.configure_server do |config|
