@@ -1,4 +1,4 @@
-Shoryuken has built in two polling strategies `WeightedRoundRobin` and `StrictPriority`, but you are free to extend it and use your own polling strategy in case you have a special need. In most cases, the default one (`WeightedRoundRobin`) is the way to go.
+Shoryuken has built in two polling strategies `WeightedRoundRobin` and `StrictPriority`, but you are free to extend it and use your own polling strategy in case you have a special need.
 
 ## WeightedRoundRobin
 
@@ -8,14 +8,12 @@ Given the configuration below:
 
 ```yaml
 queues:
-  - [queue1, 10]
-  - [queue2, 5]
+  - [queue1, 8]
+  - [queue2, 4]
   - [queue3, 1]
 ```
 
-When Shoryuken starts, all queues starts with priority 1. 
-
-Then Shoryuken starts fetching messages from `queue1`, if there are any message in the `queue1`, it increases the priority of `queue1` by 1, until it reaches the max available weight `10`. Same for `queue2` and `queue1`. 
+A queue weight starts at 1, and after every fetch returning messages, it gets increased one-by-one until it reaches the max weight.
 
 Supposing all queues are full of messages, how it would look like:
 
@@ -28,19 +26,17 @@ Supposing all queues are full of messages, how it would look like:
 7. fetches messages from `queue2`
 8. fetches messages from `queue3`
 
-The same incremental flow will continue until `queue1` reaches 10, `queue2` reaches 5 and `queue3` will be kept at 1.
-
 If `delay` is configured:
 
 ```yaml
 delay: 10
 queues:
-  - [queue1, 10]
-  - [queue2, 5]
+  - [queue1, 8]
+  - [queue2, 4]
   - [queue3, 1]
 ```
 
-When a queue gets empty, the queue will be paused for the number of seconds specified in `delay`. The default `delay` is 0. For example: if `queue1` returns no message, it will be paused for 10 seconds.
+When a queue gets empty, the queue will be paused for the number of seconds specified in `delay`. 
 
 ## StrictPriority
 
