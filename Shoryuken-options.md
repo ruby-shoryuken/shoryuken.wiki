@@ -1,7 +1,7 @@
 Shoryuken options can be set via CLI:
 
 ```shell
-shoryuken -q QUEUE-NAME -l ./shoryuken.log -p ./shoryuken.pid
+shoryuken -q my-queue -l ./shoryuken.log -p ./shoryuken.pid
 ```
 or via configuration file: 
 
@@ -10,7 +10,7 @@ or via configuration file:
 logfile: ./shoryuken.log
 pidfile: ./shoryuken.pid
 queues: 
-  - QUEUE-NAME
+  - my-queue
 ```
 
 When using a configuration file, you must set via CLI `shoryuken -C ./shoryuken.yml`, otherwise Shoryuken won't use it.
