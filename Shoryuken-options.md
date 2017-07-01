@@ -48,7 +48,7 @@ queues:
 
 ### Load balancing
 
-Supposing you have `queue1`, which you would like to fetch messages twice as much as `queue2`, you can configure that as follows:
+Supposing you a `queue1`, which you would like to fetch messages twice as much as `queue2`, you can configure that as follows:
 
 ```yaml
 queues:
