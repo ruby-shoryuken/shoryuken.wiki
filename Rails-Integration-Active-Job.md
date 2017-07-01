@@ -49,8 +49,6 @@ class ProcessPhotoJob < ActiveJob::Base
 end
 ```
 
-Delayed mailers, ActiveRecord serialization, etc - all work.
-
 See [Active Job docs](http://edgeguides.rubyonrails.org/active_job_basics.html) for more info.
 
 *Note:* When queueing jobs to be performed in the future (e.g. when setting the `wait` or `wait_until` Active Job options), SQS limits the amount of time to 15 minutes (see [`delay_seconds](https://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#send_message-instance_method)). Shoryuken will raise an exception if you attempt to schedule a job further into the future than this limit.
