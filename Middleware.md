@@ -63,27 +63,6 @@ class RejectInvalidMessagesMiddleware
 end
 ```
 
-## Be careful with batchable workers
 
-When [batchable workers](https://github.com/phstc/shoryuken/wiki/Worker-options#batch) are used the `sqs_msg` and `body` arguments are arrays.
+*Note:* When [batch is enabled](https://github.com/phstc/shoryuken/wiki/Worker-options#batch), the `sqs_msg` and `body` arguments are arrays.
 
-```ruby
-class DoSomethingMiddleware
-  def call(worker_instance, queue, sqs_msg, body)
-    # if you want to skip batchable workers
-    # if sqs_msg.is_a? Array
-    #   yield
-    #   return
-    # end
-
-    # if you want to process batchable and not batchable in the same way
-    Array(sqs_msg).each_with_index do |current_sqs_msg, index|
-      current_body = body[index]
-
-      # do_something(current_sqs_msg, current_body)
-    end
-
-    yield
-  end
-end
-```
