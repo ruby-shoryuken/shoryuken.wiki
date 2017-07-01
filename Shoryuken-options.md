@@ -38,12 +38,23 @@ Usually having a delay is more cost efficient, but if you want to consume messag
 
 ## queues
 
-A single Shoryuken process can consume messages from multiple queues. You can define your queues and their respective priorities as follows:
+A single Shoryuken process can consume messages from multiple queues. You can define your queues as follows:
 
 ```yaml
 queues:
-  - [queue1, 2]
-  - [queue2, 1]
+  - queue1
+  - queue2
 ```
 
-The priority above causes Shoryuken to process `queue1` two times more than `queue2`.
+### Load balancing
+
+Supposing you have `queue1`, which you would like to fetch messages twice as much as `queue2`, you can configure that as follows:
+
+```yaml
+queues:
+  - [queue1, 8]
+  - [queue2, 4]
+  - [queue3, 1]
+```
+
+The setup above will cause Shoryuken to fetch messages in cycles of `queue1` 8 times, then `queue2` 4 times, then `queue3` once, then repeat.
