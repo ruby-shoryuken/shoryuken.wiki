@@ -7,7 +7,6 @@ Welcome to the Shoryuken wiki!
 * [[From Sidekiq to Shoryuken]]
 * [[Long Polling]]
 * [[Middleware]]
-* [[Creating a queue]]
 * [[Retrying a message]]
 * [[Sending a message]]
 * [[Deployment]]
