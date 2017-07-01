@@ -5,6 +5,8 @@ If you load Rails, and assuming your workers are located in the `app/jobs` direc
 For middleware and other configuration, you might want to create an initializer:
 
 ```ruby
+# config/initializers/shoryuken.rb
+
 Shoryuken.configure_server do |config|
   # Replace Rails logger so messages are logged wherever Shoryuken is logging
   # Note: this entire block is only run by the processor, so we don't overwrite
@@ -35,6 +37,7 @@ Yes, Shoryuken supports [Active Job](http://edgeguides.rubyonrails.org/active_jo
 It works as expected once your [queuing backend is set](http://edgeguides.rubyonrails.org/active_job_basics.html#setting-the-backend) to `:shoryuken`. Just put your job in `app/jobs`. Here's an example:
 
 ```ruby
+# app/jobs/process_photo_job.rb
 class ProcessPhotoJob < ActiveJob::Base
   queue_as :default
 
@@ -54,5 +57,6 @@ end
 *Note:* Active Job allows you to [prefix the queue names](http://edgeguides.rubyonrails.org/active_job_basics.html#queues) of all jobs. Shoryuken supports this behavior natively. By default, though, queue names defined in the config file (or passed to the CLI), are not prefixed in the same way. To have Shoryuken honor Active Job prefixes you must enable that option explicitly. A good place to do that in Rails is in an initializer:
 
 ```ruby
+# config/intializers/shoryuken.rb
 Shoryuken.active_job_queue_name_prefixing = true
 ```
