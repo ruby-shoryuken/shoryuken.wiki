@@ -27,11 +27,11 @@ groups:
       - queue1
 ```
 
-*Note:* If you want make sure to process only one message at time for a given queue, while running multiple Shoryuken processes, have a look at [FIFO Queues](https://github.com/phstc/shoryuken/wiki/FIFO-Queues).
+*Note:* If you want make sure to process only one message at time for a given queue, while running multiple Shoryuken processes, have a look at [[FIFO Queues]].
 
 ### Polling strategy per group
 
-For defining a [Polling strategy](https://github.com/phstc/shoryuken/wiki/Polling-strategies) per group, you can set it a follows:
+For defining a [[Polling strategy]] per group, you can set it a follows:
 
 ```ruby
 Shoryuken.configure_server do |config|
