@@ -19,6 +19,8 @@ Some options available in the configuration file, are not available in the CLI. 
 
 ## delay
 
+Default: `0`
+
 Delay is the number of seconds to pause fetching from when an empty queue.
 
 Given this configuration:
@@ -48,7 +50,7 @@ queues:
 
 ### Load balancing
 
-Supposing you a `queue1`, which you would like to fetch messages twice as much as `queue2`, you can configure that as follows:
+Supposing you have `queue1`, which you would like to fetch messages twice as much as `queue2`, you can configure that as follows:
 
 ```yaml
 queues:
@@ -61,7 +63,7 @@ The setup above will cause Shoryuken to fetch messages in cycles of `queue1` 8 t
 
 *Note:* Each fetch can fetch up to 10 messages at time (SQS limitation). The fetch size will also depend on the available workers at the time of the fetch.
 
-*Note:* The queue priorities starts always at 1, and increases one-by-one for every successful fetch returning messages until it reaches the max configured. Similar happens when a queue becomes empty, Shoryuken will decrease its priority one-by-one until it starts to return messages again.
+*Note:* The queue priorities starts always at 1, and increases one-by-one until it reaches the max configured for every successful fetch returning messages. Similar happens when a queue reaches its maximum then gets empty, Shoryuken will decrease its priority one-by-one until starts to receive messages.
 
 ## concurrency
 
