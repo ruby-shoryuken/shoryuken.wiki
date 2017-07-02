@@ -4,6 +4,9 @@ Shoryuken is a drop-in replacement for Sidekiq, the code changes should be minor
 * Start using Shoryuken
 * Keep Sidekiq running until it consumes all pending jobs.
 
+
+## Worker
+
 ### Sidekiq
 
 ```ruby
@@ -37,9 +40,9 @@ end
 ### sidekiq.yml
 
 ```yaml
-:concurrency: 25
-:pidfile: tmp/pids/sidekiq.pid
-:queues:
+concurrency: 25
+pidfile: tmp/pids/sidekiq.pid
+queues:
   - default
   - [myqueue, 2]
 ```
@@ -47,28 +50,11 @@ end
 ### shoryuken.yml
 
 ```yaml
-:concurrency: 25
-:pidfile: tmp/pids/shoryuken.pid
-:queues:
+concurrency: 25
+pidfile: tmp/pids/shoryuken.pid
+queues:
   - default
   - [myqueue, 2]
-```
-
-If you are not using [IAM roles for EC2](http://docs.aws.amazon.com/AWSSdkDocsRuby/latest/DeveloperGuide/ruby-dg-roles.html), you will need the ENV variables below exported. 
-
-* `AWS_ACCESS_KEY_ID`
-* `AWS_SECRET_ACCESS_KEY`
-* `AWS_DEFAULT_REGION` 
-
-or the `aws` defined in shoryuken.yml.
-
-
-```yaml
-aws:
-  access_key_id:      ...
-  secret_access_key:  ...
-  region:             ...
-
 ```
 
 ## Client usage
@@ -85,16 +71,16 @@ MyWorker.perform_async('test')
 MyWorker.perform_async('test')
 ```
 
-## Process
+## To get it running
 
 ### Sidekiq
 
-```sh
+```shell
 bundle exec sidekiq -r ./my_worker.rb -q my_queue
 ```
 
 ### Shoryuken
 
-```sh
+```shell
 bundle exec shoryuken -r ./my_worker.rb -q my_queue
 ```
