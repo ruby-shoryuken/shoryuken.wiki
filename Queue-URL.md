@@ -28,4 +28,4 @@ class Worker
 end
 ```
 
-Configuring the queue URLs allows you to consume messages from multiple regions (and accounts 😱) in the same process. 
+Configuring the queue URLs allows you to consume messages from multiple regions (and accounts).
