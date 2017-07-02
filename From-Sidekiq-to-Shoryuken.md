@@ -57,7 +57,7 @@ queues:
   - [myqueue, 2]
 ```
 
-## Client usage
+## Sending messages
 
 ### Sidekiq
 
