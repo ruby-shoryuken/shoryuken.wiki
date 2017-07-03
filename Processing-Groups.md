@@ -21,7 +21,7 @@ queues:
   - queue3
 
 groups:
-  queue1:
+  group1:
     concurrency: 1
     queues:
       - queue1
@@ -34,7 +34,15 @@ groups:
 For defining a [Polling strategy](https://github.com/phstc/shoryuken/wiki/Polling-strategies) per group, you can set it a follows:
 
 ```ruby
+# config/initializers/shoryuken.rb
 Shoryuken.configure_server do |config|
-  config.options[:queue1][:polling_strategy] = Polling::StrictPriority
+  config.options[:group1][:polling_strategy] = Polling::StrictPriority
 end
+```
+
+### Long polling per group
+
+```ruby
+# config/initializers/shoryuken.rb
+Shoryuken.sqs_client_receive_message_opts[:group1] = { wait_time_seconds: 20 }
 ```
