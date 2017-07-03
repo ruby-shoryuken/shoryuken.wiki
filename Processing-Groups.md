@@ -61,3 +61,5 @@ See [[Polling strategies]].
 # config/initializers/shoryuken.rb
 Shoryuken.sqs_client_receive_message_opts[:group1] = { wait_time_seconds: 20 }
 ```
+
+See [[Long Polling]].
