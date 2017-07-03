@@ -10,7 +10,7 @@ queues:
   - queue3
 ```
 
-Shoryuken will fetch messages from `queue1`, then `queue2` ,then `queue3`, then repeat.
+Shoryuken will fetch messages from `queue1`, then `queue2`, then `queue3`, then repeat.
 
 If you don't want to wait on fetching for `queue1` to fetch for `queue2`, you can move them into separate groups:
 
@@ -41,7 +41,7 @@ groups:
       - queue1
 ```
 
-*Note:* If you want make sure to process only one message at time for a given queue, while running multiple Shoryuken processes, have a look at [[FIFO Queues]].
+*Note:* If you want to make sure to process only one message at time for a given queue while running multiple Shoryuken processes, have a look at [[FIFO Queues]].
 
 ### Polling strategy per group
 
