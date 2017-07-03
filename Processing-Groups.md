@@ -19,11 +19,11 @@ groups:
   group1:
     concurrency: 10
     queues:
-      - queue2
+      - queue1
   group2:
     concurrency: 10
     queues:
-      - queue1
+      - queue2
 ```
 
 Is that all? No, it is not! If you want to process only one message at time for `queue1`, but keeping `concurrency: 25` for `queue2` and `queue3`:
