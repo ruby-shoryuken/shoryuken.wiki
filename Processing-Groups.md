@@ -10,7 +10,7 @@ queues:
   - queue3
 ```
 
-Shoryuken will fetch messages from `queue1`, then `queue2` ,then `queue3`, then repeat it all over again.
+Shoryuken will fetch messages from `queue1`, then `queue2` ,then `queue3`, then repeat.
 
 Supposing you want to process only one message at time for `queue1`, but keeping `concurrency: 25` for `queue2` and `queue3`, you can that achieve via a group.
 
