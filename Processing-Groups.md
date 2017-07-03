@@ -45,7 +45,6 @@ groups:
 
 ### Polling strategy per group
 
-For defining a [Polling strategy](https://github.com/phstc/shoryuken/wiki/Polling-strategies) per group, you can set it a follows:
 
 ```ruby
 # config/initializers/shoryuken.rb
@@ -53,6 +52,8 @@ Shoryuken.configure_server do |config|
   config.options[:group1][:polling_strategy] = Polling::StrictPriority
 end
 ```
+
+See [[Polling strategies]].
 
 ### Long polling per group
 
