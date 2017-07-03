@@ -15,11 +15,6 @@ Shoryuken will fetch messages from `queue1`, then `queue2` ,then `queue3`, then 
 If you don't want to wait on fetching for `queue1` to fetch for `queue2`, you can move them into separate groups:
 
 ```yaml
-concurrency: 25
-queues:
-  - queue2
-  - queue3
-
 groups:
   group1:
     concurrency: 10
