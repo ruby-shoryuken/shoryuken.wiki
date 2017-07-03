@@ -12,7 +12,26 @@ queues:
 
 Shoryuken will fetch messages from `queue1`, then `queue2` ,then `queue3`, then repeat.
 
-Supposing you want to process only one message at time for `queue1`, but keeping `concurrency: 25` for `queue2` and `queue3`, you can that achieve via a group.
+If you don't want to wait on fetching for `queue1` to fetch for `queue2`, you can move them into separate groups:
+
+```yaml
+concurrency: 25
+queues:
+  - queue2
+  - queue3
+
+groups:
+  group1:
+    concurrency: 10
+    queues:
+      - queue2
+  group2:
+    concurrency: 10
+    queues:
+      - queue1
+```
+
+Is that all? No, it is not! If you want to process only one message at time for `queue1`, but keeping `concurrency: 25` for `queue2` and `queue3`:
 
 ```yaml
 concurrency: 25
