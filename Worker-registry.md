@@ -14,7 +14,7 @@ class CustomWorkerRegistry
   end
 end
 ```
-
+...and register it in your initializer
 ```ruby
 # config/initializers/shoryuken.rb
 Shoryuken.worker_registry = CustomWorkerRegistry.new
