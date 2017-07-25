@@ -7,7 +7,7 @@ Shoryuken.configure_server do |config|
   end
 
   config.on(:quiet) do
-    # called for soft shutdown kill -USR1
+    # called for soft shutdown kill -USR1, before calling shutdown
   end
 
   config.on(:dispatch) do
@@ -15,7 +15,7 @@ Shoryuken.configure_server do |config|
   end
 
   config.on(:shutdown) do
-    # called when shut-downing, no matter the signal
+    # called when shut-downing
   end
 end
 ```
