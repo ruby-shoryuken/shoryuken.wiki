@@ -3,19 +3,19 @@ Shoryuken fires process lifecycle events when starting up and shutting down:
 ```ruby
 Shoryuken.configure_server do |config|
   config.on(:startup) do
-    make_some_singleton
+    # called when it's about to start fetching messages, after validating queues, params etc
   end
 
   config.on(:quiet) do
-    keep_on_keeping_on
+    # called for soft shutdown kill -USR1
   end
 
   config.on(:dispatch) do
-    dispatching_jobs_to_available_workers
+    # called every time it tries to fetch messages from SQS
   end
 
   config.on(:shutdown) do
-    stop_the_world
+    # called when shut-downing, no matter the signal
   end
 end
 ```
