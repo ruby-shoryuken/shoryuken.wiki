@@ -8,7 +8,9 @@ If you want to set specific values to Message Group ID and Message Deduplication
 you should use `send_message` instead:
 
 ```ruby
-Shoryuken::Client.queues('default').send_message(message_body: 'body', message_group_id: 'id', message_deduplication_id: 'id')
+MyWorker.perform_async('body', message_group_id: 'id', message_deduplication_id: 'id')
+
+Shoryuken::Client.queues('queue.fifo').send_message(message_body: 'body', message_group_id: 'id', message_deduplication_id: 'id')
 ```
 
 *Note:* If you want to make sure that messages within the same Message Group ID get processed one at time, you will need to set [`concurrency: 1`](https://github.com/phstc/shoryuken/wiki/Shoryuken-options#concurrency). [[Processing Groups]] can be a good alternative for that, in case we don't want to set `concurrency: 1` for all queues.
