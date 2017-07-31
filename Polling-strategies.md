@@ -2,11 +2,12 @@ Shoryuken has built in two polling strategies `WeightedRoundRobin` and `StrictPr
 
 ## WeightedRoundRobin
 
-`WeightedRoundRobin` is the default polling strategy, it works as follows: 
+`WeightedRoundRobin` is the default polling strategy for all groups, it works as follows: 
 
 Given the configuration below:
 
 ```yaml
+polling_strategy: WeightedRoundRobin # Not necessary, WRR is the default
 queues:
   - [queue1, 8]
   - [queue2, 4]
@@ -43,20 +44,13 @@ When a queue gets empty, the queue will be paused for the number of seconds spec
 `StrictPriority` will cause Shoryuken to keep fetching messages from the highest priority queue until it returns no messages, it will then try the next highest priority queue, etc.
 
 ```yaml
+polling_strategy: StrictPriority
 queues:
-  - [queue1, 3]
-  - [queue2, 2]
-  - [queue3, 1]
+  - queue1
+  - queue2
+  - queue3
 ```
 
 While `queue1` has messages, Shoryuken won't try to fetch message from `queue2` or `queue1`.
 
 `delay` is also supported for `StrictPriority`. With `delay` being 0, every iteration will cause Shoryuken to try the queues in priority order, stopping once it finds a job.
-
-For switching to `StrictPriority`:
-
-```ruby
-Shoryuken.configure_server do |config|
-  config.options[:polling_strategy] = Polling::StrictPriority
-end
-```
