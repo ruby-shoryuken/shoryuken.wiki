@@ -1,6 +1,6 @@
 Shoryuken's default logger level is `INFO`.
 
-## Changing to DEBUG (verbose).
+## Changing to DEBUG (verbose)
 
 You can pass `-v` while starting Shoryuken.
 
