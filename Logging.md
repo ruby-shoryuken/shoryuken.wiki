@@ -13,7 +13,7 @@ shoryuken -v
 See [available levels](https://ruby-doc.org/stdlib-2.3.1/libdoc/logger/rdoc/Logger/Severity.html).
 
 ```ruby
-Shoryuken.logger.level = Logger:FATAL
+Shoryuken.logger.level = Logger::FATAL
 ```
 
 ## Logging to a file
