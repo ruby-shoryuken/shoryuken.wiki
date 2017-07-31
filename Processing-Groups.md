@@ -46,11 +46,16 @@ groups:
 ### Polling strategy per group
 
 
-```ruby
-# config/initializers/shoryuken.rb
-Shoryuken.configure_server do |config|
-  config.options[:group1][:polling_strategy] = Polling::StrictPriority
-end
+```yaml
+groups:
+  group1:
+    polling_strategy: StrictPriority
+    queues:
+      - queue1
+  group2:
+    polling_strategy: WeightedRoundRobin # Default, declaration optional
+    queues:
+      - queue2
 ```
 
 See [[Polling strategies]].
