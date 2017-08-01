@@ -26,3 +26,16 @@ Shoryuken::Client.queues('queue.fifo').send_message(
 ## Receiving messages
 
 There's no special configuration needed to receive FIFO messages, you only need to configure the queue in the [same way you would if it was a standard queue](https://github.com/phstc/shoryuken/wiki/Shoryuken-options#queues).
+
+### One by one
+
+If you want to receive and process messages one by one for a Message Group, configure `max_number_of_messages: 1 
+` as follows:
+
+```ruby
+Shoryuken.sqs_client_receive_message_opts = { 
+  max_number_of_messages: 1 
+}
+```
+
+See [[Receive Message options]].
