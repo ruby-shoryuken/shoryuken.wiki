@@ -80,7 +80,7 @@ shoryuken_options body_parser: JSON
 
 Default: `false`
 
-Although I strongly recommend setting the [visibility timeout](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) to a super pessimistic value, sometimes we can't control it. So, for these cases, you can enable the `auto_visibility_timeout` by setting its value to `true`.
+Although I strongly recommend setting the [visibility timeout](http://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) to a nice long value, sometimes we can't control it. So, for these cases, you can enable the `auto_visibility_timeout` by setting its value to `true`.
 
 When it's enabled, 5 seconds before the default visibility timeout expires, Shoryuken will reset it to its original value again. 
 
