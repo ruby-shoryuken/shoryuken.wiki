@@ -48,7 +48,7 @@ queues:
   - queue2
 ```
 
-You can also configure the queue URLs instead of names. With that, you can also receive messages from multiple accounts and regions, as long as you have permissions for it.
+You can also configure the queue URLs instead of names.
 
 ```yaml
 queues:
