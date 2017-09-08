@@ -48,6 +48,14 @@ queues:
   - queue2
 ```
 
+You can also configure the queue URLs instead of names. With that, you can also receive messages from multiple accounts and regions, as long as you have permissions for it.
+
+```yaml
+queues:
+  - https://sqs.eu-west-1.amazonaws.com:000/1111111111/queue1
+  - https://sqs.eu-east-1.amazonaws.com:000/2222222222/queue2
+```
+
 ### Load balancing
 
 Supposing you have `queue1`, which you would like to fetch messages twice as much as `queue2`, you can configure that as follows:
