@@ -51,6 +51,6 @@ queues:
   - queue3
 ```
 
-While `queue1` has messages, Shoryuken won't try to fetch message from `queue2` or `queue1`.
+While `queue1` has messages, Shoryuken won't try to fetch message from `queue2` or `queue3`.
 
 `delay` is also supported for `StrictPriority`. With `delay` being 0, every iteration will cause Shoryuken to try the queues in priority order, stopping once it finds a job.
