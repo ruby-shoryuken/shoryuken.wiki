@@ -20,7 +20,7 @@ Shoryuken.configure_server do |config|
   # end
 
   # For dynamically adding queues prefixed by Rails.env 
-  # %w(queue1 queue2) do |name|
+  # %w(queue1 queue2).each do |name|
   #   Shoryuken.add_queue("#{Rails.env}_#{name}", 1)
   # end
 end
