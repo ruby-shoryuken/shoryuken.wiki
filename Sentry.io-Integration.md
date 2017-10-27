@@ -1,3 +1,4 @@
+Add below to some Rails initializer, example: config/initializers/shoryuken.rb
 ````
 # Shoryuken middleware to capture worker errors and send them on to Sentry.io
 module Shoryuken
