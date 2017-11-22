@@ -46,6 +46,8 @@ queues:
   - [name_of_your_queue_in_sqs, 1]
 ```
 
+You can use https://github.com/bkeepers/dotenv to setup your environment variables
+
 ## Run the following command to start consuming the SQS queue
 ```
 bundle exec shoryuken -R -C config/shoryuken.yml
