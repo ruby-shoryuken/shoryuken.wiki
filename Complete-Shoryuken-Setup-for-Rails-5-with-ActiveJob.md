@@ -22,6 +22,7 @@ end
 ```
 # app/jobs/your_job.rb
 class YourJob < ApplicationJob
+  queue_as 'name_of_your_sqs_queue'
   def perform(resource_id)
     resource   = Resource.find(resource_id)
     # perform your task on resource ...
