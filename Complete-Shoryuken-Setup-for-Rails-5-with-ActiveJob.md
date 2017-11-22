@@ -1,4 +1,4 @@
-Been searching everywhere for a complete setup guide with Rails 5 and ActiveJob. There's bits and pieces everywhere scattered on outdated articles. Here's my stab at making it easier. Hope this helps!
+Been searching everywhere for a complete setup guide with Rails 5 and ActiveJob. There are bits and pieces everywhere scattered on outdated articles. Here's my stab at making it easier. Hope this helps!
 
 ## Create SQS queue
 Login to your Amazon AWS Console and go to SQS to create the queue
