@@ -1,6 +1,6 @@
 Below is a minimum IAM Policy required for Shoryuken to function.
 
-``` json
+```json
 {
 	"Version": "2012-10-17",
 	"Statement": [
