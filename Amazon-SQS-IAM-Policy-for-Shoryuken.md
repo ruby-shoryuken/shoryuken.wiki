@@ -25,4 +25,4 @@ Below is a minimum IAM Policy required for Shoryuken to function.
 }
 ```
 
-*Note:* `sqs:ListQueues` is only needed for running `shoryuken sqs ls` (for listing queues, see `shoryuken help sqs`). You don't need it, for sending and receiving messages.
+*Note:* `sqs:ListQueues` is only needed for running `shoryuken sqs ls` (for listing queues, see `shoryuken help sqs`). You don't need it for sending and receiving messages.
