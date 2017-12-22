@@ -12,6 +12,7 @@ See `shoryuken sqs help create`.
 
 ```ruby
 gem 'shoryuken'
+gem 'aws-sdk-sqs'
 ```
 
 **Note:** `aws-sdk` gem is not necessary.
