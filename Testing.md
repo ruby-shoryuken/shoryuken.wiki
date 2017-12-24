@@ -1,4 +1,26 @@
+There are few options for testing Shoryuken workers, there are some examples below with RSpec, which probably works very similar with most of the testing frameworks.
+
+Another alternative is to enable the [Inline adapter](https://github.com/phstc/shoryuken/wiki/Shoryuken-Inline-adapter) causing the workers to be executed right away, without the need of SQS in between.
+
+If you are using Rails, you can enable the Inline adapter in your `spec_helper.rb` or `rails_helper.rb` or  `environment/test.rb` by setting:
+
+```ruby
+Shoryuken.worker_executor = Shoryuken::Worker::InlineExecutor
+```
+
 ## Testing workers with RSpec
+
+For testing with RSpec you can stub `perform_async` and `perform_in`:
+
+```ruby
+# calling the original worker
+allow(MyJob).to receive(:perform_async) { |sqs_msg, body| MyJob.new.perform(sqs_msg, body) }
+
+# or just making the worker was called
+expect(MyJob).to receive(:perform_async)
+```
+
+### Full testing example
 
 ```ruby
 require 'spec_helper'
