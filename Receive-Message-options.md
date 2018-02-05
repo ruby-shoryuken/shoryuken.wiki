@@ -2,7 +2,7 @@ If you need to set specific SQS [receive_message](https://docs.aws.amazon.com/sd
 
 ```ruby
 Shoryuken.sqs_client_receive_message_opts = { 
-  wait_time_seconds: 30, 
+  wait_time_seconds: 20, 
   max_number_of_messages: 1 
 }
 ```
