@@ -14,7 +14,7 @@ queues:
   - [queue3, 1]
 ```
 
-A queue weight starts at 1, and after every fetch returning messages, it gets increased one-by-one until it reaches the max weight.
+A queue weight starts at 1, and after every fetch returning messages, it gets increased one-by-one until it reaches the max weight. In this example, the max weight for `queue1` is 8.
 
 Supposing all queues are full of messages, how it would look like:
 
