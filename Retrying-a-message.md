@@ -29,7 +29,7 @@ class MyWorker
 end
 ```
 
-Check the [Dead Letter Queue documentation](https://github.com/phstc/shoryuken/wiki/Creating-a-queue#dead-letter-queue) to prevent the message being processed _forever_.
+Check the [Dead Letter Queue documentation](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) to prevent the message being processed _forever_.
 
 ## Exponential backoff 
 
