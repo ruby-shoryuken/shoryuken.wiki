@@ -1,5 +1,10 @@
 Shoryuken's default logger level is `INFO`.
 
+## Logging in application
+```ruby
+Shoryuken.logger.info("Info-level log message")
+```
+
 ## Changing to DEBUG (verbose)
 
 You can pass `-v` while starting Shoryuken.
