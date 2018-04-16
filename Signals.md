@@ -1,14 +1,24 @@
 ## TTIN
 
-Shoryuken will respond to TTIN by printing backtraces for all threads in the process along with the current number of busy and ready processors and the actual weights of the queues.
+TTIN tells Shoryuken to print backtraces for all threads in the process along with the current number of busy and ready processors and the actual weights of the queues.
 
 ```bash
 kill -TTIN [shoryuken_pid]
 ```
 
+## TSTP
+
+TSTP tells Shoryuken to stop receiving new messages, but continue to work on already received messages.
+
+This signal does not exit Shoryuken, you still need to TERM for exiting the process.
+
+```bash
+kill -TSTP [shoryuken_pid]
+```
+
 ## USR1
 
-USR1 tells Shoryuken to soft shutdown.  It will stop accepting new work and exit when all processors are done.
+USR1 tells Shoryuken to soft shutdown. It will stop accepting new work and exit when all processors are done.
 
 ```bash
 kill -USR1 [shoryuken_pid]
