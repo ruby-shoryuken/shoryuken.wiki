@@ -12,22 +12,7 @@ class MyWorker
 end
 ```
 
-The example above you make the message available again in case the `do_something` raises an exception. Be careful with the [auto_delete](https://github.com/phstc/shoryuken/wiki/Worker-options#auto_delete) option, if it's set to `true`, Shoryuken will auto delete the message in case of the worker doesn't raise an exception.
-
-If you want to retry without raising exceptions, you could use something like that:
-
-```ruby
-class MyWorker
-  include Shoryuken::Worker
-
-  shoryuken_options queue: 'default', auto_delete: false
-
-  def perform(sqs_msg, body)
-    # do something
-    sqs_msg.delete unless should_retry?(sqs_msg, body)
-  end
-end
-```
+The example above you make the message available again in case the `do_something` raises an exception. When [auto_delete](https://github.com/phstc/shoryuken/wiki/Worker-options#auto_delete) is set to `true`, Shoryuken will auto delete the message in case of the worker doesn't raise an exception.
 
 Check the [Dead Letter Queue documentation](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) to prevent the message being processed _forever_.
 
