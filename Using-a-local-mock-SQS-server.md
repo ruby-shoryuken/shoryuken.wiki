@@ -2,20 +2,18 @@ It is possible to configure Shoryuken to use a local mock SQS server implementat
 
 This guide will help you to configure one such mock SQS service implementation, [`moto`](https://github.com/spulec/moto). We'll set up `aws-sdk-ruby` and `shoryuken` to use `moto` instead of the real SQS provided by AWS.
 
-# Download and install `moto`
+# Install and run `moto` stand alone server mode
 
-At the time of writing, the most recent version of `moto` published on PyPi is 0.4.31. This version does not contain the fixes that make it possible to use the SQS implementation in `moto` from the AWS SDK for Ruby. For now, doing local SQS development with `moto` requires cloning the `moto` repository and installing it ourselves.
+[Install moto](https://github.com/spulec/moto#stand-alone-server-mode) with:
 
 ```
-git clone git@github.com:spulec/moto.git
-cd moto
-make init
+pip install moto[server]
 ```
 
 To run it:
 
 ```
-moto_server sqs -p 4576
+moto_server sqs -p 4576 -H localhost
 ```
 
 # Upgrade `aws-sdk`
