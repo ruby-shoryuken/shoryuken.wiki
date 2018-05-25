@@ -1,5 +1,5 @@
 Add below to some Rails initializer, example: config/initializers/shoryuken.rb
-````
+```ruby
 # Shoryuken middleware to capture worker errors and send them on to Sentry.io
 module Shoryuken
   module Middleware
@@ -22,4 +22,4 @@ Shoryuken.configure_server do |config|
     chain.add Shoryuken::Middleware::Server::RavenReporter
   end
 end
-````
+```
