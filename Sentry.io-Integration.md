@@ -7,7 +7,7 @@ module Shoryuken
       class RavenReporter
         def call(worker_instance, queue, sqs_msg, body)
           tags = { job: body['job_class'], queue: queue }
-          context = { message: body}
+          context = { message: body }
           Raven.capture(tags: tags, extra: context) do
             yield
           end
