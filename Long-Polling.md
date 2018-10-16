@@ -6,4 +6,6 @@ By default Shoryuken does not use [Long Polling](https://docs.aws.amazon.com/AWS
 Shoryuken.sqs_client_receive_message_opts = { wait_time_seconds: 20 }
 ```
 
+If you are not using Rails `--rails`, which auto loads initializers, just add that configuration to the file you require `--require` for starting Shoryuken.
+
 See [[Receive Message options]].
