@@ -80,3 +80,15 @@ Default: `25`
 Concurrency is the number of threads available for processing messages at time. Be careful with changing this value, otherwise you could crush your machine with I/O.
 
 *Note:* When accessing databases (`ActiveRecord`) or other resources with `pool` support in your workers, make sure to set `pool` size with the same value or higher than the concurrency set in Shoryuken.
+
+## cache_visibility_timeout
+
+By default, Shoryuken will make requests against SQS for getting the updated queue visibility timeout, so if you change the visibility timeout in SQS, Shoryuken will automatically update it. 
+
+If you want to reduce the number of requests against SQS (therefore reducing your quote usage), you can disable this behavior by:
+
+```ruby
+Shoryuken.cache_visiblity_timeout = true
+```
+
+With `cache_visiblity_timeout` enabled, every time you change the visibility timeout in SQS, you will need to restart Shoryuken, otherwise it won't get updated.
