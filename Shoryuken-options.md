@@ -88,7 +88,7 @@ By default, Shoryuken will make requests against SQS for getting the updated que
 If you want to reduce the number of requests against SQS (therefore reducing your quote usage), you can disable this behavior by:
 
 ```ruby
-Shoryuken.cache_visiblity_timeout = true
+Shoryuken.cache_visibility_timeout = true
 ```
 
-With `cache_visiblity_timeout` enabled, every time you change the visibility timeout in SQS, you will need to restart Shoryuken, otherwise it won't get updated.
+With `cache_visibility_timeout` enabled, every time you change the visibility timeout in SQS, you will need to restart Shoryuken, otherwise it won't get updated.
