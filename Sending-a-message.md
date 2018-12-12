@@ -31,6 +31,45 @@ Shoryuken::Client.queues('default').send_message(message_body: { example: "data"
 # To send multiple messages
 Shoryuken::Client.queues('default').send_messages(['msg 1', 'msg 2'])
 ```
+#### Sending a message directly for ActiveJob workers
+In the case that the job message is generated outside of your Rails Shoryuken via ActiveJob environment (like from a serverless function), you can still send a message to be processed by your workers.
+```ruby
+queue_name = 'my-queue'
+
+job_args = {
+  "job_class": "MyActiveJob",
+  "job_id": SecureRandom.uuid,
+  "provider_job_id": nil,
+  "queue_name": queue_name,
+  "priority": nil,
+  "arguments": [
+    {
+      "arg1": 'arg1 value',
+      "arg2": 'arg2 value',
+      "arg3": 'arg3 value',
+      "_aj_symbol_keys": [
+        'arg1',
+        'arg2',
+        'arg3',
+      ]
+    }
+  ],
+  "executions": 0,
+  "locale": "en"
+}
+
+message = { 
+  message_body: job_args,
+  message_attributes: {
+    shoryuken_class: {
+      string_value: 'ActiveJob::QueueAdapters::ShoryukenAdapter::JobWrapper',
+      data_type: "String"
+    }
+  }
+}
+
+Shoryuken::Client.queues(queue_name).send_message(message)
+```
 
 ## Delaying a message
 
