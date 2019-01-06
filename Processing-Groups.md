@@ -22,6 +22,7 @@ groups:
       - queue1
   group2:
     concurrency: 10
+    delay: 10
     queues:
       - queue2
 ```
