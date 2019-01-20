@@ -82,4 +82,4 @@ MyWorker.perform_at(Time.now, 'Pablo')
 
 ## AWS credentials
 
-Check [AWS credentials](https://github.com/phstc/shoryuken/wiki/AWS-credentials) to make sure you have your aws-sdk before sending messages.
+Check [AWS credentials](https://docs.aws.amazon.com/sdk-for-ruby/v3/developer-guide/setup-config.html) to make sure you have your aws-sdk before sending messages.
