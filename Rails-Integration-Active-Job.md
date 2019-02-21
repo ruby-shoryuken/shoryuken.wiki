@@ -61,3 +61,7 @@ end
 # config/initializers/shoryuken.rb
 Shoryuken.active_job_queue_name_prefixing = true
 ```
+
+### How to use [`retry_on`](https://edgeguides.rubyonrails.org/active_job_basics.html#retrying-or-discarding-failed-jobs)
+
+Please make sure to follow the steps detailed [here](https://github.com/phstc/shoryuken/issues/553#issuecomment-465813111) to make `retry_on` to work with Shoryuken.
