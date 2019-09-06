@@ -34,7 +34,7 @@ queues:
 
 If Shoryuken tries to fetch messages from `queue1` and it has no messages, Shoryuken will pause fetching from `queue1` for 25 seconds.
 
-Usually having a delay is more cost efficient, but if you want to consume messages as soon as they get in the queue, I would recommend setting `delay: 0` (default value) to stop pausing empty queues. 
+Usually having a delay is more cost-efficient, but if you want to consume messages as soon as they get in the queue, I would recommend setting `delay: 0` (default value) to stop pausing empty queues. 
 
 [Check the AWS SQS pricing page for more information](https://aws.amazon.com/sqs/pricing/).
 
@@ -69,7 +69,7 @@ queues:
 
 The setup above will cause Shoryuken to fetch messages in cycles of `queue1` 8 times, then `queue2` 4 times, then `queue3` once, then repeat.
 
-*Note:* Each fetch can fetch up to 10 messages at time (SQS limitation). The fetch size will also depend on the available workers at the time of the fetch.
+*Note:* Each fetch can fetch up to 10 messages at a time (SQS limitation). The fetch size will also depend on the available workers at the time of the fetch.
 
 See [Polling strategies](https://github.com/phstc/shoryuken/wiki/Polling-strategies#weightedroundrobin).
 
@@ -77,18 +77,22 @@ See [Polling strategies](https://github.com/phstc/shoryuken/wiki/Polling-strateg
 
 Default: `25`
 
-Concurrency is the number of threads available for processing messages at time. Be careful with changing this value, otherwise you could crush your machine with I/O.
+Concurrency is the number of threads available for processing messages at a time. Be careful with changing this value, otherwise, you could crush your machine with I/O.
 
 *Note:* When accessing databases (`ActiveRecord`) or other resources with `pool` support in your workers, make sure to set `pool` size with the same value or higher than the concurrency set in Shoryuken.
+
+```yaml
+concurrency: <%= ENV.fetch('SHORYUKEN_CONCURRENCY', 25) %>
+```
 
 ## cache_visibility_timeout
 
 By default, Shoryuken will make requests against SQS for getting the updated queue visibility timeout, so if you change the visibility timeout in SQS, Shoryuken will automatically update it. 
 
-If you want to reduce the number of requests against SQS (therefore reducing your quote usage), you can disable this behavior by:
+If you want to reduce the number of requests against SQS (therefore reducing your quota usage), you can disable this behavior by:
 
 ```ruby
 Shoryuken.cache_visibility_timeout = true
 ```
 
-With `cache_visibility_timeout` enabled, every time you change the visibility timeout in SQS, you will need to restart Shoryuken, otherwise it won't get updated.
+With `cache_visibility_timeout` enabled, every time you change the visibility timeout in SQS, you will need to restart Shoryuken, otherwise, it won't get updated.
