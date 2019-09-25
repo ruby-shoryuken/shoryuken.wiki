@@ -23,7 +23,7 @@ files:
 
       if [ -f $PID_DIR/shoryuken.pid ]
       then
-        kill -TERM `cat $PID_DIR/shoryuken.pid`
+        kill -TERM `cat $PID_DIR/shoryuken.pid` || echo "The shoryuken process was not running."
         rm -rf $PID_DIR/shoryuken.pid
       fi
 
@@ -44,7 +44,7 @@ files:
       PID_DIR=$(/opt/elasticbeanstalk/bin/get-config container -k app_pid_dir)
       if [ -f $PID_DIR/shoryuken.pid ]
       then
-        kill -USR1 `cat $PID_DIR/shoryuken.pid`
+        kill -USR1 `cat $PID_DIR/shoryuken.pid` || echo "The shoryuken process was not running."
       fi
 ```
 
