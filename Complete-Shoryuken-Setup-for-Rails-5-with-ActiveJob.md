@@ -57,6 +57,7 @@ Make sure it's located in `config/shoryuken.yml`. This will be used by the worke
 concurrency: 15
 queues:
   - [name_of_your_queue_in_sqs, 1]
+  - [<%= ENV['OTHER_QUEUE'] %>, 1]
 ```
 
 You can use [dotenv](https://github.com/bkeepers/dotenv) to setup your environment variables.
