@@ -8,10 +8,7 @@ If you want to set specific values to Message Group ID and Message Deduplication
 you should use `send_message` instead:
 
 ```ruby
-MyWorker.perform_async(
-  'body', 
-  message_deduplication_id: 'id'
-)
+MyWorker.perform_async(*args)
 
 Shoryuken::Client.queues('queue.fifo').send_message(
   message_body: 'body', 
