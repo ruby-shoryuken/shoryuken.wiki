@@ -9,14 +9,11 @@ Below is a minimum IAM Policy required for Shoryuken to function.
 			"Effect": "Allow",
 			"Action": [
 				"sqs:ChangeMessageVisibility",
-				"sqs:ChangeMessageVisibilityBatch",
 				"sqs:DeleteMessage",
-				"sqs:DeleteMessageBatch",
 				"sqs:GetQueueAttributes",
 				"sqs:GetQueueUrl",
 				"sqs:ReceiveMessage",
 				"sqs:SendMessage",
-				"sqs:SendMessageBatch",
  				"sqs:ListQueues"
 			],
 			"Resource": "arn:aws:sqs:REGION:ACCOUNT:*"
