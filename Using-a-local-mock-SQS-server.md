@@ -55,3 +55,13 @@ Shoryuken.configure_server do |config|
   )
 end
 ```
+
+## Running SQS commands locally
+
+If you want to use `shoryuken sqs` command with a different endpoint you can pass an `--endpoint` option to the command, example:
+
+```bash
+shoryuken sqs ls --endpoint=http://localhost:4576
+```
+
+if you don't want to pass the `--endpoint` option to all `sqs` commands you can set an env var for it in the application `SHORYUKEN_SQS_ENDPOINT=http://localhost:4576`.
