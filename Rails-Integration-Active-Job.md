@@ -55,12 +55,41 @@ end
 
 *Note:* When queueing jobs to be performed in the future (e.g. when setting the `wait` or `wait_until` Active Job options), SQS limits the amount of time to 15 minutes (see [`delay_seconds`](https://docs.aws.amazon.com/sdkforruby/api/Aws/SQS/Client.html#send_message-instance_method)). Shoryuken will raise an exception if you attempt to schedule a job further into the future than this limit.
 
+
+#### Active Job Queue Name Support
+
 *Note:* Active Job allows you to [prefix the queue names](http://edgeguides.rubyonrails.org/active_job_basics.html#queues) of all jobs. Shoryuken supports this behavior natively. By default, though, queue names defined in the config file (or passed to the CLI), are not prefixed in the same way. To have Shoryuken honor Active Job prefixes you must enable that option explicitly. A good place to do that in Rails is in an initializer:
 
 ```ruby
 # config/initializers/shoryuken.rb
 Shoryuken.active_job_queue_name_prefixing = true
 ```
+
+
+#### Active Job Queue Adapters
+
+Shoryuken has two queue adapters, the default uses a synchronous producer, that is set up normally in your rails config as:
+
+```ruby
+# config/application.rb
+config.active_job.queue_adapter = :shoryuken
+```
+
+There is also a second option to use an async producer:
+
+```ruby
+# config/application.rb
+config.active_job.queue_adapter = ActiveJob::QueueAdapters::ShoryukenConcurrentSendAdapter.new
+```
+
+If you have a lot of jobs to produce consider using the `ShoryukenConcurrentSendAdapter`.  Another hint for quick job enqueuing for `ActiveRecord` objects is to use a query that only select's the `id`:
+
+```ruby
+Rails.application.config.active_job.queue_adapter = ActiveJob::QueueAdapters::ShoryukenConcurrentSendAdapter.new
+MyModel.expensive_scope.select(:id).load.each { |obj| MyJob.perform_later(obj) }
+```
+
+
 
 ### How to use [`retry_on`](https://edgeguides.rubyonrails.org/active_job_basics.html#retrying-or-discarding-failed-jobs)
 
