@@ -56,6 +56,14 @@ queues:
   - https://sqs.eu-east-1.amazonaws.com:000/2222222222/queue2
 ```
 
+Or ARN.
+
+```yaml
+queues:
+  - arn:aws:sqs:us-east-1:123456789012:queue1
+  - arn:aws:sqs:us-east-1:123456789012:queue2
+```
+
 ### Load balancing
 
 Supposing you have `queue1`, which you would like to fetch messages twice as much as `queue2`, you can configure that as follows:
