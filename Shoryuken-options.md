@@ -90,7 +90,7 @@ Concurrency is the number of threads available for processing messages at a time
 *Note:* When accessing databases (`ActiveRecord`) or other resources with `pool` support in your workers, make sure to set `pool` size with the same value or higher than the concurrency set in Shoryuken.
 
 ```yaml
-concurrency: <%= ENV.fetch('SHORYUKEN_CONCURRENCY', 25) %>
+concurrency: <%= ENV.fetch('YOUR_CONCURRENCY', 25) %>
 ```
 
 ## cache_visibility_timeout
