@@ -37,7 +37,7 @@ Shoryuken.configure_client do |config|
     access_key_id: ENV["AWS_ACCESS_KEY_ID"],
     secret_access_key: ENV["AWS_SECRET_ACCESS_KEY"],
     endpoint: 'http://localhost:4576',
-    verify_checksums: false,
+    verify_checksums: false
   )
 end
 ```
@@ -51,7 +51,7 @@ Shoryuken.configure_server do |config|
     access_key_id: ENV["AWS_ACCESS_KEY_ID"],
     secret_access_key: ENV["AWS_SECRET_ACCESS_KEY"],
     endpoint: 'http://localhost:4576',
-    verify_checksums: false,
+    verify_checksums: false
   )
 end
 ```
