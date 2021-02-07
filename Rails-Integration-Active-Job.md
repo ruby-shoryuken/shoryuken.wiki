@@ -89,7 +89,19 @@ Rails.application.config.active_job.queue_adapter = ActiveJob::QueueAdapters::Sh
 MyModel.expensive_scope.select(:id).load.each { |obj| MyJob.perform_later(obj) }
 ```
 
+#### Set SQS SendMessage parameters with `.set`
 
+```ruby
+MyJob.set(message_group_id: 'abc123',
+          message_deduplication_id: 'dedupe',
+          message_attributes: {
+            'key' => {
+              string_value: 'myvalue',
+              data_type: 'String'
+            }
+          })
+     .perform_later(123, 'abc')
+```
 
 ### How to use [`retry_on`](https://edgeguides.rubyonrails.org/active_job_basics.html#retrying-or-discarding-failed-jobs)
 
