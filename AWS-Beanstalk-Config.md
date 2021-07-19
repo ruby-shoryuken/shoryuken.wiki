@@ -1,6 +1,56 @@
 ### Web server environment 
-To restart (or just start) shoryuken on each deployment
-to Beanstalk, store the below in the file
+To restart (or just start) Shoryuken on each deployment to Beanstalk, prepare the configuration files as described below. 
+Make sure the selected EC2 instance type has enough memory to ensure the functioning of both the web server and Shoryuken.
+
+#### Amazon Linux 2
+
+`.platform/hooks/postdeploy/restart_shoryuken.sh`
+
+```sh
+APP_DEPLOY_DIR=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppDeployDir)
+LOG_DIR=$APP_DEPLOY_DIR/log
+PID_DIR=$APP_DEPLOY_DIR/tmp/pids
+EB_APP_USER=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppUser)
+
+if [ -f $PID_DIR/shoryuken.pid ]
+then
+  kill -TERM `cat $PID_DIR/shoryuken.pid` || echo "The shoryuken process was not running."
+  rm -rf $PID_DIR/shoryuken.pid
+fi
+
+sleep 10
+
+cd $APP_DEPLOY_DIR
+
+su -s /bin/bash -c "bundle exec shoryuken \
+  -R \
+  -P $PID_DIR/shoryuken.pid \
+  -C $APP_DEPLOY_DIR/config/shoryuken.yml \
+  -r $APP_DEPLOY_DIR/app/jobs \
+  -L $LOG_DIR/shoryuken.log \
+  -d" $EB_APP_USER
+
+exit 0
+```
+
+----
+
+`.platform/hooks/predeploy/mute_shoryuken.sh`
+
+```sh
+APP_DEPLOY_DIR=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppDeployDir)
+PID_DIR=$APP_DEPLOY_DIR/tmp/pids
+EB_APP_USER=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppUser)
+
+if [ -f $PID_DIR/shoryuken.pid ]
+then
+  su -s /bin/bash -c "kill -USR1 `cat $PID_DIR/shoryuken.pid`" $EB_APP_USER || echo "The shoryuken process was not running."
+fi
+
+exit 0
+```
+
+#### Amazon Linux 1 (deprecated platform)
 `.ebextensions/shoryuken.config` inside your repo.
 
 ``` yaml
