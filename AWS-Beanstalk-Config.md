@@ -9,9 +9,10 @@ Make sure the selected EC2 instance type has enough memory to ensure the functio
 ```sh
 #!/bin/bash
 
+# NOTE: get-config platformconfig returns paths WITH the trailing slash .../
 APP_DEPLOY_DIR=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppDeployDir)
-LOG_DIR=$APP_DEPLOY_DIR/log
-PID_DIR=$APP_DEPLOY_DIR/tmp/pids
+LOG_DIR="${APP_DEPLOY_DIR}log"
+PID_DIR="${APP_DEPLOY_DIR}tmp/pids"
 EB_APP_USER=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppUser)
 
 if [ -f $PID_DIR/shoryuken.pid ]
@@ -24,11 +25,11 @@ sleep 10
 
 cd $APP_DEPLOY_DIR
 
-su -s /bin/bash -c "bundle exec shoryuken \
+su -s /bin/bash -c "bundle exec dotenv shoryuken \
   -R \
   -P $PID_DIR/shoryuken.pid \
-  -C $APP_DEPLOY_DIR/config/shoryuken.yml \
-  -r $APP_DEPLOY_DIR/app/jobs \
+  -C ${APP_DEPLOY_DIR}config/shoryuken.yml \
+  -r ${APP_DEPLOY_DIR}app/jobs \
   -L $LOG_DIR/shoryuken.log \
   -d" $EB_APP_USER
 
@@ -43,7 +44,7 @@ exit 0
 #!/bin/bash
 
 APP_DEPLOY_DIR=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppDeployDir)
-PID_DIR=$APP_DEPLOY_DIR/tmp/pids
+PID_DIR="${APP_DEPLOY_DIR}tmp/pids"
 EB_APP_USER=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppUser)
 
 if [ -f $PID_DIR/shoryuken.pid ]
