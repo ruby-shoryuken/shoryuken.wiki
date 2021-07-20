@@ -25,7 +25,8 @@ sleep 10
 
 cd $APP_DEPLOY_DIR
 
-su -s /bin/bash -c "bundle exec dotenv shoryuken \
+# NOTE: in local development environment, run `bundle exec dotenv shoryuken \`
+su -s /bin/bash -c "bundle exec shoryuken \
   -R \
   -P $PID_DIR/shoryuken.pid \
   -C ${APP_DEPLOY_DIR}config/shoryuken.yml \
