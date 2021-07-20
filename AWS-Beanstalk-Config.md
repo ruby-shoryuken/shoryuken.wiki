@@ -7,6 +7,8 @@ Make sure the selected EC2 instance type has enough memory to ensure the functio
 `.platform/hooks/postdeploy/restart_shoryuken.sh`
 
 ```sh
+#!/bin/bash
+
 APP_DEPLOY_DIR=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppDeployDir)
 LOG_DIR=$APP_DEPLOY_DIR/log
 PID_DIR=$APP_DEPLOY_DIR/tmp/pids
@@ -38,6 +40,8 @@ exit 0
 `.platform/hooks/predeploy/mute_shoryuken.sh`
 
 ```sh
+#!/bin/bash
+
 APP_DEPLOY_DIR=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppDeployDir)
 PID_DIR=$APP_DEPLOY_DIR/tmp/pids
 EB_APP_USER=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppUser)
