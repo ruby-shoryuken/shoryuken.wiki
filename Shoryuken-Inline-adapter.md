@@ -14,3 +14,5 @@ For returning to the default one (the one that goes to SQS):
 ```ruby
 Shoryuken.worker_executor = Shoryuken::Worker::DefaultExecutor
 ```
+
+To run all jobs `inline` in `test` just add this to `config/environments/test.rb` `Shoryuken.worker_executor = Shoryuken::Worker::InlineExecutor`
