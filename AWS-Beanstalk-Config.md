@@ -15,6 +15,8 @@ LOG_DIR="${APP_DEPLOY_DIR}log"
 PID_DIR="${APP_DEPLOY_DIR}tmp/pids"
 EB_APP_USER=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppUser)
 
+mkdir -p $PID_DIR
+
 if [ -f $PID_DIR/shoryuken.pid ]
 then
   kill -TERM `cat $PID_DIR/shoryuken.pid` || echo "The shoryuken process was not running."
