@@ -15,7 +15,7 @@ LOG_DIR="${APP_DEPLOY_DIR}log"
 PID_DIR="${APP_DEPLOY_DIR}tmp/pids"
 EB_APP_USER=$(/opt/elasticbeanstalk/bin/get-config platformconfig -k AppUser)
 
-mkdir -p $PID_DIR
+mkdir -m 777 -p $PID_DIR
 
 if [ -f $PID_DIR/shoryuken.pid ]
 then
