@@ -1,4 +1,4 @@
-By default Shoryuken does not use [Long Polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-long-polling.html), for turning it on, you need to configure it as follows:
+By default Shoryuken does not use [Long Polling](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html), for turning it on, you need to configure it as follows:
 
 
 ```ruby
