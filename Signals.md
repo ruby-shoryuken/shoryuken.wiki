@@ -9,6 +9,7 @@ kill -TTIN [shoryuken_pid]
 ## TSTP
 
 TSTP tells Shoryuken to shut down gracefully. It will stop sending any new requests to fetch from SQS, but will ensure that all the requests already sent will be processed (guaranteeing that no message stayed as non-visible on SQS).
+
 This signal does not exit Shoryuken, you still need to TERM for exiting the process.
 
 ```bash
@@ -18,6 +19,7 @@ kill -TSTP [shoryuken_pid]
 ## USR1
 
 USR1 tells Shoryuken to shut down gracefully. It will stop sending any new requests to fetch from SQS, but will ensure that all the requests already sent will be processed (guaranteeing that no message stayed as non-visible on SQS). 
+
 Shoryuken exits once everything is processed.
 
 ```bash
