@@ -35,6 +35,25 @@ class MyWorker
 end
 ```
 
+Note that if your Sidekiq worker has more than 1 argument you will need to configure message body parser for Shoryuken worker and define only one argument in a `#perform` method:
+
+```ruby
+class YourWorker
+  include Shoryuken::Worker
+
+  shoryuken_options queue: "queue", auto_delete: true, body_parser: JSON
+
+  def perform(_sqs_message, args)
+    args.fetch("user_id")
+    args.fetch("post_id")
+    # ...
+  end
+end
+
+YourWorker.perform_async(user_id: "XXX", post_id: "YYY")
+```
+
+
 ## Configuration file
 
 ### sidekiq.yml
