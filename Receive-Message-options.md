@@ -7,12 +7,17 @@ Shoryuken.sqs_client_receive_message_opts = {
 }
 ```
 
-You can also set it per queue or [group](https://github.com/phstc/shoryuken/wiki/Processing-Groups):
+this configuration applies to the 'default' group.
 
+For other [groups](https://github.com/phstc/shoryuken/wiki/Processing-Groups) you need to set them per group.
+```ruby
+Shoryuken.sqs_client_receive_message_opts['group-name'] = { wait_time_seconds: 20 }
+```
+
+You can also set it per queue.
 ```ruby
 Shoryuken.sqs_client_receive_message_opts['queue-name'] = { wait_time_seconds: 20 }
 
-Shoryuken.sqs_client_receive_message_opts['group-name'] = { wait_time_seconds: 20 }
 ```
 
 See [API Reference/ReceiveMessage](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ReceiveMessage.html).
