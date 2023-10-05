@@ -2,7 +2,17 @@
 To restart (or just start) Shoryuken on each deployment to Beanstalk, prepare the configuration files as described below. 
 Make sure the selected EC2 instance type has enough memory to ensure the functioning of both the web server and Shoryuken.
 
-#### Amazon Linux 2
+#### Amazon Linux 2 and 2023 with Procfile
+
+Generally, it is recommended to run more complex projects on AWS EB with your own Procfile, it gives greater control over the version of the web server and other parameters.
+The easiest way to add a shoryuken worker in Elastic Beanstalk is to simply add the command to run it to the Procfile as `worker:`
+
+```
+web: bundle exec puma -C /opt/elasticbeanstalk/config/private/pumaconf.rb --pidfile /var/app/current/tmp/pids/server.pid
+worker: bundle exec shoryuken -R -P /var/app/current/tmp/pids/shoryuken.pid -L /var/app/current/log/shoryuken.log
+```
+
+#### Amazon Linux 2 with hooks (deprecated)
 
 `.platform/hooks/postdeploy/restart_shoryuken.sh`
 
