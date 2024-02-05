@@ -1,4 +1,4 @@
-# Work in progress
+# Work in progress, Not in main branch
 related to https://github.com/ruby-shoryuken/shoryuken/pull/756
 
 By default Shoryuken does not support hot-reload for rails.
