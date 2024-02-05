@@ -1,3 +1,6 @@
+# Work in progress
+related to https://github.com/ruby-shoryuken/shoryuken/pull/756
+
 By default Shoryuken does not support hot-reload for rails.
 If you want to enable hot-reload for the dev environment, you need to configure it as follows.
 ```Ruby
