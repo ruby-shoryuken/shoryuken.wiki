@@ -17,5 +17,9 @@ Shoryuken.configure_server do |config|
   config.on(:shutdown) do
     # called when shut-downing
   end
+
+  config.on(:stopped) do
+    # called after executor stopped
+  end
 end
 ```
