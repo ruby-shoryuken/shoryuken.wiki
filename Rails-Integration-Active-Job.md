@@ -1,8 +1,8 @@
 You can tell Shoryuken to load your Rails application by passing the `-R` or `--rails` flag to the `shoryuken` command.
 
-If you load Rails, and assuming your workers are located in the `app/jobs` directory, they will be auto-loaded. This means you don't need to require them explicitly with `-r`.
+If you load Rails, assuming your workers are located in the `app/jobs` directory, they will be auto-loaded. This means you don't need to require them explicitly with `-r`.
 
-For middleware and other configuration, you might want to create an initializer:
+For middleware and other configurations, you might want to create an initializer:
 
 ```ruby
 # config/initializers/shoryuken.rb
@@ -27,9 +27,7 @@ Shoryuken.configure_server do |config|
 end
 ```
 
-*Note:* In the above case, since we are replacing the Rails logger, it's desired that this initializer runs before other initializers (in case they themselves use the logger). Since by Rails conventions initializers are executed in alphabetical order, this can be achieved by prepending the initializer filename with `00_` (assuming no other initializers alphabetically precede this one).
-
-This feature works for Rails 4+, but needs to be confirmed for older versions.
+*Note:* In the above case, since we are replacing the Rails logger, it's desired that this initializer runs before other initializers (in case they themselves use the logger). Since, by Rails conventions, initializers are executed in alphabetical order, this can be achieved by prepending the initializer filename with `00_` (assuming no other initializers alphabetically precede this one).
 
 ### Active Job Support
 
@@ -58,7 +56,7 @@ end
 
 #### Active Job Queue Name Support
 
-*Note:* Active Job allows you to [prefix the queue names](http://edgeguides.rubyonrails.org/active_job_basics.html#queues) of all jobs. Shoryuken supports this behavior natively. By default, though, queue names defined in the config file (or passed to the CLI), are not prefixed in the same way. To have Shoryuken honor Active Job prefixes you must enable that option explicitly. A good place to do that in Rails is in an initializer:
+*Note:* Active Job allows you to [prefix the queue names](http://edgeguides.rubyonrails.org/active_job_basics.html#queues) of all jobs. Shoryuken supports this behavior natively. By default, though, queue names defined in the config file (or passed to the CLI), are not prefixed similarly. To have Shoryuken honor Active Job prefixes, you must enable that option explicitly. A good place to do that in Rails is in an initializer:
 
 ```ruby
 # config/initializers/shoryuken.rb
@@ -82,7 +80,7 @@ There is also a second option to use an async producer:
 config.active_job.queue_adapter = ActiveJob::QueueAdapters::ShoryukenConcurrentSendAdapter.new
 ```
 
-If you have a lot of jobs to produce consider using the `ShoryukenConcurrentSendAdapter`.  Another hint for quick job enqueuing for `ActiveRecord` objects is to use a query that only select's the `id`:
+If you have a lot of jobs to produce, consider using the `ShoryukenConcurrentSendAdapter`. Another hint for quick job enqueuing for `ActiveRecord` objects is to use a query that only selects the `id`:
 
 ```ruby
 Rails.application.config.active_job.queue_adapter = ActiveJob::QueueAdapters::ShoryukenConcurrentSendAdapter.new
@@ -105,4 +103,4 @@ MyJob.set(message_group_id: 'abc123',
 
 ### How to use [`retry_on`](https://edgeguides.rubyonrails.org/active_job_basics.html#retrying-or-discarding-failed-jobs)
 
-Please make sure to follow the steps detailed [here](https://github.com/phstc/shoryuken/issues/553#issuecomment-465813111) to make `retry_on` to work with Shoryuken.
+Please follow the steps detailed [here](https://github.com/phstc/shoryuken/issues/553#issuecomment-465813111) to make `retry_on` work with Shoryuken.
