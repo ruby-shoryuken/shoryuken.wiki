@@ -110,3 +110,49 @@ Keep in mind that Amazon SQS does not officially support exponential backoff, it
 > https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html
 >
 > You can continue to call ChangeMessageVisibility to extend the visibility timeout to a maximum of 12 hours. If you try to extend beyond 12 hours, the request will be rejected.
+
+### non_retryable_exceptions
+
+*Since 7.0.1*
+
+Default: `nil`
+
+Specifies exceptions that should **not** be retried. When a matching exception is raised, the SQS message is immediately deleted instead of being returned to the queue.
+
+Accepts an array of exception classes:
+
+```ruby
+class OrderWorker
+  include Shoryuken::Worker
+
+  shoryuken_options queue: 'orders',
+                    auto_delete: true,
+                    non_retryable_exceptions: [InvalidInputError, ActiveRecord::RecordNotFound]
+
+  def perform(sqs_msg, body)
+    order = Order.find(body['order_id'])
+    order.process!
+  end
+end
+```
+
+Or a lambda/proc for dynamic classification:
+
+```ruby
+class PaymentWorker
+  include Shoryuken::Worker
+
+  shoryuken_options queue: 'payments',
+                    non_retryable_exceptions: ->(error) {
+                      error.is_a?(StandardError) && error.message.include?('permanent')
+                    }
+
+  def perform(sqs_msg, body)
+    process_payment(body)
+  end
+end
+```
+
+This is handled by the `NonRetryableException` server middleware, which is included in the default middleware chain.
+
+*Note:* This feature isn't supported when using [`batch=true`](https://github.com/ruby-shoryuken/shoryuken/wiki/Worker-options#batch).
