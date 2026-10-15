@@ -1,43 +1,43 @@
-# Using a Local Mock SQS Server
+It is possible to configure Shoryuken to use a local mock SQS server implementation in place of Amazon's real SQS. This is useful, for example, when doing local development without an Internet connection.
 
-Configure Shoryuken to use a local SQS-compatible server for development and testing without connecting to AWS.
+This guide will help you to configure one such mock SQS service implementation, [`moto`](https://github.com/spulec/moto). We'll set up `aws-sdk-ruby` and `shoryuken` to use `moto` instead of the real SQS provided by AWS.
 
-[ElasticMQ](https://github.com/softwaremill/elasticmq) is a lightweight, open-source, in-memory SQS-compatible server. It is used in Shoryuken's own CI. It supports standard queues, FIFO queues, dead-letter queues, message attributes, batch operations, visibility timeout, and long polling. The `softwaremill/elasticmq-native` image is ~30MB and starts in milliseconds.
+# Install and run `moto` stand alone server mode
 
-# Run ElasticMQ
-
-The easiest way to run ElasticMQ is with Docker:
+[Install moto](https://github.com/spulec/moto#stand-alone-server-mode) with:
 
 ```
-docker run -p 9324:9324 softwaremill/elasticmq-native
+pip install moto[server]
 ```
 
-Or with Docker Compose:
-
-```yaml
-# docker-compose.yml
-services:
-  elasticmq:
-    image: softwaremill/elasticmq-native:latest
-    ports:
-      - "9324:9324"
-```
+To run it:
 
 ```
-docker compose up -d
+moto_server sqs -p 4576 -H localhost
 ```
 
-# Configure Shoryuken to use ElasticMQ
+# Upgrade `aws-sdk`
+
+To use a local SQS server, you must be running `aws-sdk` version 2.2.15 or later. If your version of `aws-sdk` is older, update it.
+
+```
+bundle update aws-sdk
+```
+
+# Configure Shoryuken to use `moto`
+
+We'll need to change the `:sqs_endpoint` key of Shoryuken's AWS config to point to your local `moto` instance. We'll also have to disable MD5 checks from `send_message*` calls in the AWS SDK.
 
 ## Configure Client
 
 ```ruby
 Shoryuken.configure_client do |config|
   config.sqs_client = Aws::SQS::Client.new(
-    region: 'us-east-1',
-    access_key_id: 'fake',
-    secret_access_key: 'fake',
-    endpoint: 'http://localhost:9324'
+    region: ENV["AWS_REGION"],
+    access_key_id: ENV["AWS_ACCESS_KEY_ID"],
+    secret_access_key: ENV["AWS_SECRET_ACCESS_KEY"],
+    endpoint: 'http://localhost:4576',
+    verify_checksums: false
   )
 end
 ```
@@ -47,10 +47,11 @@ end
 ```ruby
 Shoryuken.configure_server do |config|
   config.sqs_client = Aws::SQS::Client.new(
-    region: 'us-east-1',
-    access_key_id: 'fake',
-    secret_access_key: 'fake',
-    endpoint: 'http://localhost:9324'
+    region: ENV["AWS_REGION"],
+    access_key_id: ENV["AWS_ACCESS_KEY_ID"],
+    secret_access_key: ENV["AWS_SECRET_ACCESS_KEY"],
+    endpoint: 'http://localhost:4576',
+    verify_checksums: false
   )
 end
 ```
@@ -60,11 +61,7 @@ end
 If you want to use `shoryuken sqs` command with a different endpoint you can pass an `--endpoint` option to the command, example:
 
 ```bash
-shoryuken sqs ls --endpoint=http://localhost:9324
+shoryuken sqs ls --endpoint=http://localhost:4576
 ```
 
-if you don't want to pass the `--endpoint` option to all `sqs` commands you can set an env var for it in the application `SHORYUKEN_SQS_ENDPOINT=http://localhost:9324`.
-
-## Advanced Configuration
-
-ElasticMQ can be configured with a `custom.conf` file for pre-created queues, FIFO queues, dead-letter queue redrive policies, and more. See the [ElasticMQ documentation](https://github.com/softwaremill/elasticmq) for details.
+if you don't want to pass the `--endpoint` option to all `sqs` commands you can set an env var for it in the application `SHORYUKEN_SQS_ENDPOINT=http://localhost:4576`.

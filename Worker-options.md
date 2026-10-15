@@ -105,6 +105,8 @@ shoryuken_options retry_intervals: [300, 1200, 3600] # 5.minutes, 20.minutes and
 shoryuken_options retry_intervals: ->(attempts) { calculate_next_attempt_interval(attempts) }
 ```
 
+`attempts` is the message's `ApproximateReceiveCount`. With an array, the first failure uses the first interval, the second failure the second one, and so on. When the attempts outnumber the intervals, Shoryuken uses the last interval. A lambda that returns `nil` (or `false`) does not retry the message with a backoff: it becomes visible again after the queue's visibility timeout.
+
 Keep in mind that Amazon SQS does not officially support exponential backoff, it's something implemented in Shoryuken using the [visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html), which can be extended to up to 12 hours. If your interval exceeds the 12 hour maximum, Shoryuken will automatically cap it to the maximum allowed.
 
 > https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ChangeMessageVisibility.html
@@ -113,46 +115,25 @@ Keep in mind that Amazon SQS does not officially support exponential backoff, it
 
 ### non_retryable_exceptions
 
-*Since 7.0.1*
-
 Default: `nil`
 
-Specifies exceptions that should **not** be retried. When a matching exception is raised, the SQS message is immediately deleted instead of being returned to the queue.
-
-Accepts an array of exception classes:
+Available since 7.0.1. When the worker raises one of these exceptions, Shoryuken logs a warning and deletes the message at once, instead of letting it be retried. It accepts an array of exception classes or a lambda that receives the exception and returns `true` for a non-retryable one.
 
 ```ruby
-class OrderWorker
+class MyWorker
   include Shoryuken::Worker
 
-  shoryuken_options queue: 'orders',
-                    auto_delete: true,
+  shoryuken_options queue: 'my_queue',
                     non_retryable_exceptions: [InvalidInputError, ActiveRecord::RecordNotFound]
 
+  # Or decide per exception
+  # shoryuken_options queue: 'my_queue',
+  #                   non_retryable_exceptions: ->(error) { error.message.include?('permanent') }
+
   def perform(sqs_msg, body)
-    order = Order.find(body['order_id'])
-    order.process!
+    # ...
   end
 end
 ```
 
-Or a lambda/proc for dynamic classification:
-
-```ruby
-class PaymentWorker
-  include Shoryuken::Worker
-
-  shoryuken_options queue: 'payments',
-                    non_retryable_exceptions: ->(error) {
-                      error.is_a?(StandardError) && error.message.include?('permanent')
-                    }
-
-  def perform(sqs_msg, body)
-    process_payment(body)
-  end
-end
-```
-
-This is handled by the `NonRetryableException` server middleware, which is included in the default middleware chain.
-
-*Note:* This feature isn't supported when using [`batch=true`](https://github.com/ruby-shoryuken/shoryuken/wiki/Worker-options#batch).
+It also works with `batch: true`: all messages of the batch are deleted. It takes precedence over [`retry_intervals`](#retry_intervals).
